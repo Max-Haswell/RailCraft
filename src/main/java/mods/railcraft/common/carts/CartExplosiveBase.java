@@ -7,8 +7,6 @@
  * license page at http://railcraft.info/wiki/info:license.
  */
 package mods.railcraft.common.carts;
-
-import com.gamerforea.eventhelper.util.ExplosionByPlayer;
 import mods.railcraft.api.carts.CartTools;
 import mods.railcraft.api.carts.IExplosiveCart;
 import mods.railcraft.common.gui.EnumGui;
@@ -24,10 +22,12 @@ import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
-
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.IOException;
+import net.minecraft.block.Block;
+import mods.railcraft.api.carts.CartTools;
+import mods.railcraft.common.util.network.IGuiReturnHandler;
 
 public abstract class CartExplosiveBase extends CartBase implements IExplosiveCart, IGuiReturnHandler
 {

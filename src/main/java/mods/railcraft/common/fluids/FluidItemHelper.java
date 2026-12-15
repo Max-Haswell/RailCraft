@@ -4,12 +4,13 @@
  * http://railcraft.info/wiki/info:license.
  */
 package mods.railcraft.common.fluids;
-
+import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidContainerRegistry;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.IFluidContainerItem;
+import net.minecraft.item.ItemStack;
 
 /**
  * Created by CovertJaguar on 4/2/2015.

@@ -7,7 +7,6 @@
  * license page at http://railcraft.info/wiki/info:license.
  */
 package mods.railcraft.common.fluids;
-
 import com.gamerforea.eventhelper.util.EventUtils;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
@@ -26,6 +25,9 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.BlockFluidFinite;
 import net.minecraftforge.fluids.Fluid;
+import net.minecraft.block.Block;
+import cpw.mods.fml.relauncher.Side;
+import mods.railcraft.common.util.misc.MiscTools;
 
 public class ItemBucketRailcraft extends Item
 {

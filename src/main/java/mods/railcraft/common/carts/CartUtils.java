@@ -7,16 +7,12 @@
  * license page at http://railcraft.info/wiki/info:license.
  */
 package mods.railcraft.common.carts;
-
-import java.util.*;
-
 import com.gamerforea.eventhelper.util.ExplosionByPlayer;
 import com.gamerforea.railcraft.EventConfig;
 import com.gamerforea.railcraft.ModUtils;
 import com.mojang.authlib.GameProfile;
 import mods.railcraft.api.carts.CartTools;
 import mods.railcraft.api.carts.IMinecart;
-import mods.railcraft.api.core.items.IMinecartItem;
 import mods.railcraft.common.blocks.tracks.TrackTools;
 import mods.railcraft.common.util.inventory.InvTools;
 import mods.railcraft.common.util.misc.Game;
@@ -31,8 +27,17 @@ import net.minecraft.network.play.server.S1BPacketEntityAttach;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.world.World;
 import net.minecraft.world.WorldServer;
-
-
+import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import net.minecraft.block.Block;
+import com.mojang.authlib.GameProfile;
+import mods.railcraft.api.carts.CartTools;
+import mods.railcraft.common.util.misc.MiscTools;
+import net.minecraft.world.WorldServer;
 
 /**
  * @author CovertJaguar <http://www.railcraft.info>

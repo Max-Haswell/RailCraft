@@ -7,7 +7,6 @@
  * license page at http://railcraft.info/wiki/info:license.
  */
 package mods.railcraft.common.items.firestone;
-
 import com.gamerforea.eventhelper.util.EventUtils;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
@@ -18,15 +17,16 @@ import mods.railcraft.common.plugins.forge.WorldPlugin;
 import mods.railcraft.common.util.inventory.InvTools;
 import mods.railcraft.common.util.misc.MiscTools;
 import net.minecraft.block.Block;
-import net.minecraft.entity.Entity;
-import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
-
-import mods.railcraft.common.core.RailcraftConfig;
+import java.util.Random;
+import java.util.Random;
+import net.minecraft.block.Block;
+import cpw.mods.fml.common.eventhandler.SubscribeEvent;
+import mods.railcraft.common.util.misc.MiscTools;
 
 /**
  * @author CovertJaguar <http://www.railcraft.info>

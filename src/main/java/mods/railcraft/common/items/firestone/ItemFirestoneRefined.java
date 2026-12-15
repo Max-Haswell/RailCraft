@@ -7,9 +7,6 @@
  * license page at http://railcraft.info/wiki/info:license.
  */
 package mods.railcraft.common.items.firestone;
-
-import java.util.List;
-
 import com.gamerforea.eventhelper.util.EventUtils;
 import mods.railcraft.common.core.RailcraftConfig;
 import mods.railcraft.common.gui.tooltips.ToolTip;
@@ -27,7 +24,11 @@ import net.minecraft.item.ItemBlock;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.crafting.FurnaceRecipes;
 import net.minecraft.world.World;
-
+import java.util.List;
+import net.minecraft.block.Block;
+import mods.railcraft.common.core.RailcraftConfig;
+import mods.railcraft.common.util.misc.MiscTools;
+import net.minecraft.world.World;
 
 /**
  * @author CovertJaguar <http://www.railcraft.info/>

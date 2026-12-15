@@ -7,11 +7,7 @@
  * license page at http://railcraft.info/wiki/info:license.
  */
 package mods.railcraft.common.carts;
-
-import java.util.List;
-
 import com.gamerforea.eventhelper.fake.FakePlayerContainer;
-import com.gamerforea.eventhelper.fake.FakePlayerContainerEntity;
 import com.gamerforea.railcraft.ModUtils;
 import mods.railcraft.api.carts.IItemCart;
 import mods.railcraft.common.blocks.tracks.EnumTrackMeta;
@@ -27,7 +23,11 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.event.entity.minecart.MinecartInteractEvent;
-
+import java.util.List;
+import net.minecraft.entity.item.EntityMinecart;
+import mods.railcraft.api.carts.IItemCart;
+import mods.railcraft.common.util.misc.Game;
+import net.minecraftforge.event.entity.minecart.MinecartInteractEvent;
 
 /**
  * It also contains some generic code that most carts will find useful.

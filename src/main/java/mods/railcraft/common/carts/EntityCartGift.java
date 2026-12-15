@@ -7,8 +7,6 @@
  * license page at http://railcraft.info/wiki/info:license.
  */
 package mods.railcraft.common.carts;
-
-import com.gamerforea.eventhelper.util.ExplosionByPlayer;
 import mods.railcraft.common.core.RailcraftConfig;
 import mods.railcraft.common.items.ItemCrowbar;
 import mods.railcraft.common.items.RailcraftToolItems;
@@ -20,9 +18,11 @@ import net.minecraft.init.Items;
 import net.minecraft.item.ItemStack;
 import net.minecraft.potion.PotionHelper;
 import net.minecraft.world.World;
-
 import java.util.ArrayList;
 import java.util.List;
+import net.minecraft.block.Block;
+import mods.railcraft.common.core.RailcraftConfig;
+import mods.railcraft.common.util.misc.Game;
 
 public class EntityCartGift extends EntityCartTNTWood
 {
