@@ -16,6 +16,13 @@ buildscript {
 }
 
 repositories {
+	// ForgeGradle 2.1 still adds the legacy HTTP Forge URL internally.
+	// Put the HTTPS Maven endpoint first so its userdev artifacts are resolved reliably.
+	maven {
+		name = "forgeHttps"
+		url = "https://maven.minecraftforge.net"
+	}
+	mavenCentral()
 	flatDir {
 		dirs 'lib'
 	}
@@ -27,7 +34,7 @@ apply plugin: 'net.minecraftforge.gradle.forge'
 
 // ForgeGradle 2.1 is the newest ForgeGradle line supporting Minecraft 1.7.10.
 // Gradle 2.14.1 is the final Gradle 2.x release and runs on Java 8.
-version = "1.7.10-9.12.2.5"
+version = "1.7.10-9.12.2.6"
 group = "mods.railcraft"
 archivesBaseName = "Railcraft"
 
