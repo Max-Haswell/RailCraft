@@ -32,7 +32,10 @@ jobs:
           bash gradlew --no-daemon clean build 2>&1 | tee build.log
           result=${PIPESTATUS[0]}
           if [ "$result" -ne 0 ]; then
-            diagnostic=$(awk '/^\* What went wrong:/ { show=1; next } show && NF { print; count++; if (count == 8) exit }' build.log)
+            diagnostic=$(grep -E '(^|[[:space:]])[^[:space:]]+\.java:[0-9]+: error:|^.* error:|cannot find symbol|^[[:space:]]*(symbol|location):' build.log | tail -n 30)
+            if [ -z "$diagnostic" ]; then
+              diagnostic=$(awk '/^\* What went wrong:/ { show=1; next } show && NF { print; count++; if (count == 8) exit }' build.log)
+            fi
             if [ -z "$diagnostic" ]; then
               diagnostic=$(grep '^FAILURE:' build.log | tail -n 1)
             fi
