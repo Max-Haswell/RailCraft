@@ -1,17 +1,14 @@
 /*
- * ******************************************************************************
- *  Copyright 2011-2015 CovertJaguar
- *
- *  This work (the API) is licensed under the "MIT" License, see LICENSE.md for details.
+ * ****************************************************************************** Copyright 2011-2015 CovertJaguar This
+ * work (the API) is licensed under the "MIT" License, see LICENSE.md for details.
  * ***************************************************************************
  */
 package mods.railcraft.api.carts;
 
-import com.mojang.authlib.GameProfile;
-import mods.railcraft.api.core.items.IMinecartItem;
-import mods.railcraft.common.carts.CartBase;
-import mods.railcraft.common.carts.CartContainerBase;
-import mods.railcraft.common.carts.EntityCartFurnace;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+
 import net.minecraft.block.BlockRailBase;
 import net.minecraft.entity.item.EntityMinecart;
 import net.minecraft.entity.player.EntityPlayer;

@@ -1,23 +1,31 @@
 # RailCraft-FakePlayers
 
-RailCraft 9.12.2.8 for Minecraft 1.7.10 / Forge 10.13.4.1614. This fork adds EventHelper-backed fake-player protection and server-side integrations.
+RailCraft **9.18.2.1** for Minecraft 1.7.10 / Forge 10.13.4.1614, based on **GTNewHorizons Railcraft 9.18.2**. The fork retains its EventHelper-backed fake-player ownership, protection checks, and server integrations. It also carries forward the existing configuration and compatibility fixes.
 
-## Build requirements
+## Distributions
 
-- Java 8 (JDK)
-- Gradle wrapper 2.14.1
-- ForgeGradle 1.2, required for this 1.7.10 Forge binary-patch set
-- The checked-in RailCraft and EventHelper development libraries in `lib/`
+The build produces two JARs in `build/libs/`:
 
-Run `./gradlew clean build`. The build is intended to produce two artifacts in `build/libs/`:
+- `Railcraft-1.7.10-9.18.2.1-server.jar` — server build. It links against and requires the separate **EventHelper 1.13.8** mod; EventHelper is not bundled.
+- `Railcraft-1.7.10-9.18.2.1-client.jar` — standalone client build. EventHelper protection/config hooks are no-ops, and the JAR includes compatibility shims. Do not install this client artifact on a dedicated server or combine it with EventHelper in a client instance.
 
-- `Railcraft-1.7.10-9.12.2.8-server.jar` — server distribution; requires the separate EventHelper mod.
-- `Railcraft-1.7.10-9.12.2.8-client.jar` — standalone client distribution; EventHelper protection/config hooks are disabled. Do not install this client artifact on a dedicated server.
+Both artifacts target Minecraft 1.7.10 and Java 8 bytecode.
 
-The client artifact includes compatibility shim classes under EventHelper's package names. Do not combine it with the EventHelper mod in the same client instance.
+## Build
+
+Requirements: Java 8 JDK, `curl`, `sha256sum`, and the checked-in Gradle 2.14.1 wrapper (ForgeGradle 1.2 is retained for the Minecraft 1.7.10 binary-patch pipeline).
+
+Fetch the pinned upstream build libraries, then build:
+
+```sh
+./scripts/download-upstream-jars.sh
+./gradlew clean build
+```
+
+The fetch script downloads the GTNH Railcraft 9.18.2 dev/runtime JARs and EventHelper 1.13.8 dev JAR into the ignored `build/upstream-libs/` directory and verifies their SHA-256 checksums. The release workflow runs this script automatically before building.
 
 ## Releases
 
-Push a `v*` version tag to build both distributions on GitHub Actions and publish them as GitHub Release assets. The release workflow uses Java 8 and the checked-in Gradle wrapper.
+Push a `v*` tag to build both distributions on GitHub Actions and publish them as GitHub Release assets. CI uses Java 8 and the checked-in Gradle wrapper.
 
-EventHelper source/development library: https://github.com/gamerforEA/EventHelper
+Upstream projects: [GTNewHorizons/Railcraft](https://github.com/GTNewHorizons/Railcraft) · [Max-Haswell/EventHelper](https://github.com/Max-Haswell/EventHelper).

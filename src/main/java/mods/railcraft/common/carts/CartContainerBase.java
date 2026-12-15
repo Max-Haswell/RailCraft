@@ -26,7 +26,10 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.event.entity.minecart.MinecartInteractEvent;
 
-import java.util.List;
+import mods.railcraft.api.carts.IItemCart;
+import mods.railcraft.common.blocks.tracks.EnumTrackMeta;
+import mods.railcraft.common.plugins.forge.LocalizationPlugin;
+import mods.railcraft.common.util.misc.Game;
 
 /**
  * It also contains some generic code that most carts will find useful.

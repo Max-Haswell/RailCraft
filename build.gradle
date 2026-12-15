@@ -22,9 +22,6 @@ repositories {
 		url = "https://maven.minecraftforge.net"
 	}
 	mavenCentral()
-	flatDir {
-		dirs 'lib'
-	}
 }
 
 apply plugin: 'forge'
@@ -33,7 +30,7 @@ apply plugin: 'forge'
 
 // ForgeGradle 1.2 is the last toolchain compatible with this 1.7.10 / Forge
 // 10.13.4.1614 binary-patch set. The wrapper pins Gradle 2.14.1 for Java 8.
-version = "1.7.10-9.12.2.8"
+version = "1.7.10-9.18.2.1"
 group = "mods.railcraft"
 archivesBaseName = "Railcraft"
 
@@ -69,10 +66,27 @@ configurations {
 	eventHelper
 }
 
-dependencies {
-	compile name: archivesBaseName + '-1.7.10-9.12.2.0-dev'
-	eventHelper name: 'EventHelper-1.7.10-1.10-dev'
+def upstreamLibsDir = file("$buildDir/upstream-libs")
+def railcraftDevJar = file("$upstreamLibsDir/Railcraft-9.18.2-dev.jar")
+def railcraftRuntimeJar = file("$upstreamLibsDir/Railcraft-9.18.2.jar")
+def eventHelperDevJar = file("$upstreamLibsDir/EventHelper-v1.13.8-dev.jar")
+
+task verifyUpstreamLibraries {
+	doLast {
+		[railcraftDevJar, railcraftRuntimeJar, eventHelperDevJar].each { artifact ->
+			if (!artifact.isFile()) {
+				throw new GradleException("Missing ${artifact.name}. Run scripts/download-upstream-jars.sh before building.")
+			}
+		}
+	}
 }
+
+dependencies {
+	compile files(railcraftDevJar)
+	eventHelper files(eventHelperDevJar)
+}
+
+compileJava.dependsOn verifyUpstreamLibraries
 
 // The normal output is the server distribution and links against EventHelper.
 compileJava.classpath += configurations.eventHelper
@@ -80,7 +94,7 @@ compileJava.classpath += configurations.eventHelper
 jar {
 	classifier = 'server'
 	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-	from zipTree('lib/' + archivesBaseName + '-1.7.10-9.12.2.0.jar')
+	from zipTree(railcraftRuntimeJar)
 }
 
 // The standalone client build uses no EventHelper classes at runtime. The
@@ -98,7 +112,7 @@ task clientJar(type: Jar, dependsOn: compileClientJava) {
 	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 	from compileClientJava.destinationDir
 	from sourceSets.main.resources
-	from zipTree('lib/' + archivesBaseName + '-1.7.10-9.12.2.0.jar')
+	from zipTree(railcraftRuntimeJar)
 }
 
 // Register the additional output with ForgeGradle 1.2's remapper.

@@ -20,8 +20,7 @@ import net.minecraft.world.World;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.entity.minecart.MinecartInteractEvent;
 
-import java.util.ArrayList;
-import java.util.List;
+import mods.railcraft.api.carts.IItemCart;
 
 /**
  * It also contains some generic code that most carts will find useful.
