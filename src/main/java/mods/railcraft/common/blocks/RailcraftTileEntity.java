@@ -223,12 +223,30 @@ public abstract class RailcraftTileEntity extends TileEntity implements INetwork
 	public void readFromNBT(NBTTagCompound data)
 	{
 		super.readFromNBT(data);
-		this.owner = PlayerPlugin.readOwnerFromNBT(data);
+		this.owner = readOwnerFromNBT(data);
 		this.uuid = MiscTools.readUUID(data, "uuid");
 
 		// TODO gamerforEA code start
 		this.fake.readFromNBT(data);
 		// TODO gamerforEA code end
+	}
+
+	private static GameProfile readOwnerFromNBT(NBTTagCompound data)
+	{
+		String ownerName = data.hasKey("owner") ? data.getString("owner") : "[Unknown]";
+		UUID ownerId = null;
+		if (data.hasKey("ownerId"))
+		{
+			try
+			{
+				ownerId = UUID.fromString(data.getString("ownerId"));
+			}
+			catch (IllegalArgumentException ignored)
+			{
+				// Preserve the owner name when a legacy or edited UUID is malformed.
+			}
+		}
+		return new GameProfile(ownerId, ownerName);
 	}
 
 	public final int getX()

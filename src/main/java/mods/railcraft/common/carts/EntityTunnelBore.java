@@ -38,6 +38,7 @@ import net.minecraft.init.Blocks;
 import net.minecraft.inventory.IInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.nbt.NBTTagList;
 import net.minecraft.util.AxisAlignedBB;
 import net.minecraft.util.DamageSource;
 import net.minecraft.util.MathHelper;
@@ -96,6 +97,7 @@ public class EntityTunnelBore extends CartContainerBase implements IInventory, I
 	private int clock = MiscTools.getRand().nextInt();
 	private int burnTime;
 	private int fuel;
+	private final List<ItemStack> pendingDrops = new ArrayList<ItemStack>();
 	private boolean hasInit;
 	private EntityTunnelBorePart[] partArray;
 	private EntityTunnelBorePart partHead1;
@@ -347,12 +349,14 @@ public class EntityTunnelBore extends CartContainerBase implements IInventory, I
 
 		if (Game.isHost(this.worldObj))
 		{
+			if (this.clock % 20 == 0)
+				this.retryPendingDrops();
 			this.updateFuel();
 			//            if(update % 64 == 0){
 			//                System.out.println("bore tick");
 			//            }
 
-			if (this.hasFuel() && this.getDelay() == 0)
+			if (this.pendingDrops.isEmpty() && this.hasFuel() && this.getDelay() == 0)
 			{
 				this.setActive(true);
 				//            System.out.println("Yaw = " + MathHelper.floor_double(rotationYaw));
@@ -475,7 +479,7 @@ public class EntityTunnelBore extends CartContainerBase implements IInventory, I
 				}
 			}
 
-			this.setMoving(this.hasFuel() && this.getDelay() == 0);
+			this.setMoving(this.pendingDrops.isEmpty() && this.hasFuel() && this.getDelay() == 0);
 
 			if (this.getDelay() > 0)
 				this.setDelay(this.getDelay() - 1);
@@ -510,12 +514,12 @@ public class EntityTunnelBore extends CartContainerBase implements IInventory, I
 	{
 		if (Game.isHost(this.worldObj))
 		{
-			if (this.isMinecartPowered())
+			if (this.pendingDrops.isEmpty() && this.isMinecartPowered())
 				this.spendFuel();
 			this.stockFuel();
 			if (this.outOfFuel())
 				this.addFuel();
-			this.setMinecartPowered(this.hasFuel() && this.isActive());
+			this.setMinecartPowered(this.pendingDrops.isEmpty() && this.hasFuel() && this.isActive());
 		}
 	}
 
@@ -850,8 +854,10 @@ public class EntityTunnelBore extends CartContainerBase implements IInventory, I
 				double xr = (this.worldObj.rand.nextFloat() - 0.5D) * f;
 				double yr = (this.worldObj.rand.nextFloat() - 0.5D) * f;
 				double zr = (this.worldObj.rand.nextFloat() - 0.5D) * f;
-				EntityItem entityitem = new EntityItem(this.worldObj, this.getXAhead(this.posX, -3.2) + xr, this.posY + 0.3 + yr, this.getZAhead(this.posZ, -3.2) + zr, stack);
-				this.worldObj.spawnEntityInWorld(entityitem);
+				ItemStack pendingDrop = stack.copy();
+				EntityItem entityitem = new EntityItem(this.worldObj, this.getXAhead(this.posX, -3.2) + xr, this.posY + 0.3 + yr, this.getZAhead(this.posZ, -3.2) + zr, pendingDrop.copy());
+				if (!this.worldObj.spawnEntityInWorld(entityitem))
+					this.pendingDrops.add(pendingDrop);
 			}
 		}
 
@@ -861,6 +867,23 @@ public class EntityTunnelBore extends CartContainerBase implements IInventory, I
 		if (head.getItemDamage() > head.getMaxDamage())
 			this.setInventorySlotContents(0, null);
 		return true;
+	}
+
+	private void retryPendingDrops()
+	{
+		for (Iterator<ItemStack> iterator = this.pendingDrops.iterator(); iterator.hasNext();)
+		{
+			ItemStack stack = iterator.next();
+			if (stack == null || stack.stackSize <= 0)
+			{
+				iterator.remove();
+				continue;
+			}
+
+			EntityItem entityItem = new EntityItem(this.worldObj, this.posX, this.posY + 0.3D, this.posZ, stack.copy());
+			if (this.worldObj.spawnEntityInWorld(entityItem))
+				iterator.remove();
+		}
 	}
 
 	private boolean canMineBlock(int i, int j, int k, Block block, int meta)
@@ -986,6 +1009,18 @@ public class EntityTunnelBore extends CartContainerBase implements IInventory, I
 		data.setBoolean("active", this.isActive());
 		data.setInteger("burnTime", this.getBurnTime());
 		data.setInteger("fuel", this.fuel);
+
+		NBTTagList pendingDropList = new NBTTagList();
+		for (ItemStack stack : this.pendingDrops)
+		{
+			if (stack != null && stack.stackSize > 0)
+			{
+				NBTTagCompound itemData = new NBTTagCompound();
+				stack.writeToNBT(itemData);
+				pendingDropList.appendTag(itemData);
+			}
+		}
+		data.setTag("pendingDrops", pendingDropList);
 	}
 
 	@Override
@@ -997,6 +1032,15 @@ public class EntityTunnelBore extends CartContainerBase implements IInventory, I
 		this.setActive(data.getBoolean("active"));
 		this.setBurnTime(data.getInteger("burnTime"));
 		this.setFuel(data.getInteger("fuel"));
+
+		this.pendingDrops.clear();
+		NBTTagList pendingDropList = data.getTagList("pendingDrops", 10);
+		for (int i = 0; i < pendingDropList.tagCount(); i++)
+		{
+			ItemStack stack = ItemStack.loadItemStackFromNBT(pendingDropList.getCompoundTagAt(i));
+			if (stack != null && stack.stackSize > 0)
+				this.pendingDrops.add(stack);
+		}
 	}
 
 	protected int getDelay()
@@ -1149,6 +1193,30 @@ public class EntityTunnelBore extends CartContainerBase implements IInventory, I
 		List<ItemStack> items = new ArrayList<ItemStack>();
 		items.add(this.getCartItem());
 		return items;
+	}
+
+	@Override
+	public void killMinecart(DamageSource damageSource)
+	{
+		if (Game.isHost(this.worldObj) && !this.pendingDrops.isEmpty())
+		{
+			this.retryPendingDrops();
+			if (!this.pendingDrops.isEmpty())
+				return;
+		}
+		super.killMinecart(damageSource);
+	}
+
+	@Override
+	public void setDead()
+	{
+		if (this.worldObj != null && this.pendingDrops != null && Game.isHost(this.worldObj) && !this.pendingDrops.isEmpty())
+		{
+			this.retryPendingDrops();
+			if (!this.pendingDrops.isEmpty())
+				return;
+		}
+		super.setDead();
 	}
 
 	@Override

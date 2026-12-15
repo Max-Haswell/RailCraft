@@ -106,7 +106,16 @@ public abstract class CartTools
 
 		UUID ownerId = null;
 		if (data.hasKey("ownerId"))
-			ownerId = UUID.fromString(data.getString("ownerId"));
+		{
+			try
+			{
+				ownerId = UUID.fromString(data.getString("ownerId"));
+			}
+			catch (IllegalArgumentException ignored)
+			{
+				// Keep the owner name; malformed legacy or edited NBT must not crash callers.
+			}
+		}
 		return new GameProfile(ownerId, ownerName);
 	}
 

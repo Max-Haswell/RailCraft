@@ -336,9 +336,19 @@ public class TileForceTrackEmitter extends TileMachineBase implements IElectricG
 		super.readFromNBT(data);
 		this.chargeHandler.readFromNBT(data);
 		this.powered = data.getBoolean("powered");
-		this.facing = ForgeDirection.getOrientation(data.getByte("facing"));
-		this.numTracks = data.getInteger("numTracks");
-		this.state = State.valueOf(data.getString("state"));
+		ForgeDirection savedFacing = ForgeDirection.getOrientation(data.getByte("facing"));
+		this.facing = savedFacing == ForgeDirection.NORTH || savedFacing == ForgeDirection.SOUTH
+				|| savedFacing == ForgeDirection.EAST || savedFacing == ForgeDirection.WEST
+				? savedFacing : ForgeDirection.NORTH;
+		this.numTracks = Math.max(0, Math.min(MAX_TRACKS, data.getInteger("numTracks")));
+		try
+		{
+			this.state = State.valueOf(data.getString("state"));
+		}
+		catch (IllegalArgumentException ignored)
+		{
+			this.state = State.RETRACTED;
+		}
 	}
 
 	@Override
