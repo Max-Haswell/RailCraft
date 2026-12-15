@@ -2,7 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-DEST="$ROOT/build/upstream-libs"
+DEST="$ROOT/.upstream-libs"
 mkdir -p "$DEST"
 
 download_verified() {

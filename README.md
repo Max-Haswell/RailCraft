@@ -22,7 +22,7 @@ Fetch the pinned upstream build libraries, then build:
 ./gradlew clean build
 ```
 
-The fetch script downloads the GTNH Railcraft 9.18.2 dev/runtime JARs and EventHelper 1.13.8 dev JAR into the ignored `build/upstream-libs/` directory and verifies their SHA-256 checksums. The release workflow runs this script automatically before building.
+The fetch script downloads the GTNH Railcraft 9.18.2 dev/runtime JARs and EventHelper 1.13.8 dev JAR into the ignored `.upstream-libs/` directory and verifies their SHA-256 checksums. The release workflow runs this script automatically before building.
 
 ## Releases
 
