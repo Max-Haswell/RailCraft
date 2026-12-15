@@ -7,6 +7,7 @@
  * license page at http://railcraft.info/wiki/info:license.
  */
 package mods.railcraft.common.carts;
+
 import mods.railcraft.common.core.RailcraftConfig;
 import mods.railcraft.common.util.inventory.InvTools;
 import mods.railcraft.common.util.misc.Game;
@@ -27,9 +28,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import net.minecraft.block.Block;
-import mods.railcraft.common.core.RailcraftConfig;
-import mods.railcraft.common.util.misc.Game;
+
+
+
 
 public class EntityCartPumpkin extends EntityCartTNTWood
 {

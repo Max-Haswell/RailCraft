@@ -7,6 +7,7 @@
  * license page at http://railcraft.info/wiki/info:license.
  */
 package mods.railcraft.common.blocks.machine.beta;
+
 import mods.railcraft.common.blocks.machine.MultiBlockPattern;
 import mods.railcraft.common.blocks.machine.TileMultiBlock;
 import mods.railcraft.common.fluids.FluidHelper;
@@ -34,9 +35,9 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import net.minecraft.block.Block;
-import mods.railcraft.common.blocks.machine.MultiBlockPattern;
-import mods.railcraft.common.util.steam.Steam;
+
+
+
 
 /**
  * @author CovertJaguar <http://www.railcraft.info>

@@ -7,6 +7,7 @@
  * license page at http://railcraft.info/wiki/info:license.
  */
 package mods.railcraft.common.items;
+
 import buildcraft.api.tools.IToolWrench;
 import com.gamerforea.eventhelper.util.EventUtils;
 import com.gamerforea.railcraft.ModUtils;
@@ -47,8 +48,9 @@ import mods.railcraft.common.plugins.forge.LocalizationPlugin;
 import mods.railcraft.common.plugins.forge.LootPlugin;
 import mods.railcraft.common.plugins.forge.RailcraftRegistry;
 import mods.railcraft.common.plugins.forge.WorldPlugin;
-import mods.railcraft.common.util.misc.MiscTools;
-import mods.railcraft.common.plugins.forge.WorldPlugin;
+
+
+
 
 public class ItemCrowbar extends ItemTool implements IToolCrowbar, IBoxable, IToolWrench
 {

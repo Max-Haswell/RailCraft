@@ -7,6 +7,7 @@
  * license page at http://railcraft.info/wiki/info:license.
  */
 package mods.railcraft.common.carts;
+
 import com.gamerforea.eventhelper.fake.FakePlayerContainer;
 import com.gamerforea.eventhelper.util.EventUtils;
 import com.gamerforea.railcraft.ModUtils;
@@ -24,9 +25,9 @@ import net.minecraft.util.DamageSource;
 import net.minecraft.world.World;
 import java.util.ArrayList;
 import java.util.List;
-import net.minecraft.entity.item.EntityMinecartFurnace;
-import cpw.mods.fml.relauncher.ReflectionHelper;
-import mods.railcraft.common.util.inventory.InvTools;
+
+
+
 
 public class EntityCartFurnace extends EntityMinecartFurnace
 {

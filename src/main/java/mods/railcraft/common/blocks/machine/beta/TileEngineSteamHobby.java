@@ -7,6 +7,7 @@
  * license page at http://railcraft.info/wiki/info:license.
  */
 package mods.railcraft.common.blocks.machine.beta;
+
 import mods.railcraft.common.blocks.RailcraftTileEntity;
 import mods.railcraft.common.blocks.machine.IEnumMachine;
 import mods.railcraft.common.fluids.FluidHelper;
@@ -35,9 +36,9 @@ import net.minecraft.nbt.NBTTagCompound;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.FluidContainerRegistry;
 import net.minecraftforge.fluids.FluidStack;
-import net.minecraft.entity.player.EntityPlayer;
-import mods.railcraft.common.blocks.RailcraftTileEntity;
-import mods.railcraft.common.util.steam.SteamBoiler;
+
+
+
 
 /**
  * @author CovertJaguar <http://www.railcraft.info>

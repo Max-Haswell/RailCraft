@@ -4,6 +4,7 @@
  * http://railcraft.info/wiki/info:license.
  */
 package mods.railcraft.common.carts;
+
 import mods.railcraft.api.carts.CartTools;
 import mods.railcraft.api.carts.ILinkableCart;
 import mods.railcraft.api.carts.ILinkageManager;
@@ -48,9 +49,9 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import net.minecraft.block.Block;
-import net.minecraftforge.common.util.ForgeDirection;
-import mods.railcraft.common.util.misc.RailcraftDamageSource;
+
+
+
 
 public class EntityTunnelBore extends CartContainerBase implements IInventory, ILinkableCart
 {

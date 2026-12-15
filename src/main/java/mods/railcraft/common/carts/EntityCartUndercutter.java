@@ -4,6 +4,7 @@
  * http://railcraft.info/wiki/info:license.
  */
 package mods.railcraft.common.carts;
+
 import mods.railcraft.api.carts.CartTools;
 import mods.railcraft.common.blocks.aesthetics.post.ItemPost;
 import mods.railcraft.common.blocks.tracks.EnumTrackMeta;
@@ -26,9 +27,9 @@ import net.minecraftforge.oredict.OreDictionary;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import net.minecraft.block.Block;
-import mods.railcraft.common.util.sounds.SoundHelper;
-import mods.railcraft.common.util.sounds.SoundHelper;
+
+
+
 
 public class EntityCartUndercutter extends CartMaintenancePatternBase
 {

@@ -7,6 +7,7 @@
  * license page at http://railcraft.info/wiki/info:license.
  */
 package mods.railcraft.common.fluids;
+
 import com.gamerforea.eventhelper.util.ExplosionByPlayer;
 import com.gamerforea.railcraft.ModUtils;
 import cpw.mods.fml.client.FMLClientHandler;
@@ -25,10 +26,9 @@ import net.minecraftforge.fluids.BlockFluidClassic;
 import net.minecraftforge.fluids.Fluid;
 import net.minecraftforge.fluids.FluidRegistry;
 import java.util.Random;
-import net.minecraft.block.Block;
-import cpw.mods.fml.client.FMLClientHandler;
-import mods.railcraft.client.particles.EntityDropParticleFX;
-import net.minecraftforge.fluids.FluidRegistry;
+
+
+
 
 /**
  * @author CovertJaguar <http://www.railcraft.info/>

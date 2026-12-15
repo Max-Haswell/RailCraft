@@ -7,6 +7,7 @@
  * license page at http://railcraft.info/wiki/info:license.
  */
 package mods.railcraft.common.blocks.machine.alpha;
+
 import com.gamerforea.railcraft.EventConfig;
 import com.google.common.collect.MapMaker;
 import mods.railcraft.api.core.WorldCoordinate;
@@ -50,12 +51,9 @@ import java.util.ArrayList;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
-import java.util.Set;
-import net.minecraft.block.Block;
-import net.minecraftforge.common.ForgeChunkManager.Type;
-import org.apache.logging.log4j.Level;
-import mods.railcraft.api.core.WorldCoordinate;
-import mods.railcraft.common.util.misc.IAnchor;
+
+
+
 
 /**
  * @author CovertJaguar <http://www.railcraft.info>

@@ -7,6 +7,7 @@
  * license page at http://railcraft.info/wiki/info:license.
  */
 package mods.railcraft.common.blocks;
+
 import com.gamerforea.eventhelper.fake.FakePlayerContainer;
 import com.gamerforea.railcraft.ModUtils;
 import com.mojang.authlib.GameProfile;
@@ -35,11 +36,9 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-import net.minecraft.block.Block;
-import com.mojang.authlib.GameProfile;
-import cpw.mods.fml.common.network.internal.FMLProxyPacket;
-import mods.railcraft.common.util.network.RailcraftPacket;
-import com.mojang.authlib.GameProfile;
+
+
+
 
 public abstract class RailcraftTileEntity extends TileEntity implements INetworkedObject, IOwnable
 {
