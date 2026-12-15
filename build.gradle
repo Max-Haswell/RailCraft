@@ -60,7 +60,9 @@ def mcClientUrl = mcJson.downloads.client.url
 def mcServerUrl = mcJson.downloads.server.url
 tasks.getByName('downloadClient').setUrl(new net.minecraftforge.gradle.delayed.DelayedString(project, mcClientUrl))
 tasks.getByName('downloadServer').setUrl(new net.minecraftforge.gradle.delayed.DelayedString(project, mcServerUrl))
-tasks.getByName('updateJson').setUrl(new net.minecraftforge.gradle.delayed.DelayedString(project, mcRelease.url))
+def updateJsonTask = tasks.findByName('updateJson')
+if (updateJsonTask != null)
+	updateJsonTask.setUrl(new net.minecraftforge.gradle.delayed.DelayedString(project, mcRelease.url))
 
 configurations {
 	// Used to compile the server distribution; not packaged into either JAR.
