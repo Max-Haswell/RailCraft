@@ -9,20 +9,26 @@
 package mods.railcraft.common.items.firestone;
 
 import com.gamerforea.eventhelper.util.EventUtils;
+import com.gamerforea.railcraft.ModUtils;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.TickEvent;
 import cpw.mods.fml.relauncher.Side;
 import mods.railcraft.common.blocks.ore.BlockOre;
 import mods.railcraft.common.blocks.ore.EnumOre;
+import mods.railcraft.common.core.RailcraftConfig;
 import mods.railcraft.common.plugins.forge.WorldPlugin;
 import mods.railcraft.common.util.inventory.InvTools;
 import mods.railcraft.common.util.misc.MiscTools;
 import net.minecraft.block.Block;
+import net.minecraft.entity.Entity;
+import net.minecraft.entity.item.EntityItem;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.init.Blocks;
 import net.minecraft.item.ItemStack;
 import net.minecraft.world.World;
 import net.minecraftforge.common.util.ForgeDirection;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 
@@ -39,19 +45,15 @@ public class FirestoneTickHandler
 	{
 		if (stack == null || stack.getItem() == null)
 			return false;
-		if (stack.getItem() == ItemFirestoneRaw.item)
-			return true;
-		if (stack.getItem() == ItemFirestoneCut.item)
-			return true;
-		if (stack.getItem() == ItemFirestoneCracked.item)
-			return true;
+		if (stack.getItem() instanceof IItemFirestoneBurning)
+			return ((IItemFirestoneBurning) stack.getItem()).shouldBurn(stack);
 		return InvTools.isStackEqualToBlock(stack, BlockOre.getBlock()) && stack.getItemDamage() == EnumOre.FIRESTONE.ordinal();
 	}
 
 	@SubscribeEvent
 	public void tick(TickEvent.PlayerTickEvent event)
 	{
-		if (event.side == Side.CLIENT)
+		if (event.side == Side.CLIENT || !RailcraftConfig.firestoneIgnitesBlocks)
 			return;
 		this.clock++;
 		if (this.clock % 4 != 0)
@@ -74,34 +76,62 @@ public class FirestoneTickHandler
 		}
 	}
 
+	@SubscribeEvent
+	public void tick(TickEvent.WorldTickEvent event)
+	{
+		if (event.side == Side.CLIENT || !RailcraftConfig.firestoneIgnitesBlocks || this.clock % 4 != 0)
+			return;
+
+		List<int[]> fireBlocks = new ArrayList<int[]>();
+		for (Object entity : event.world.loadedEntityList)
+		{
+			if (entity instanceof EntityItem)
+			{
+				EntityItem item = (EntityItem) entity;
+				if (this.shouldBurn(item.getEntityItem()))
+				{
+					int[] position = this.getFirePosition(event.world.rand, item);
+					if (position != null && !EventUtils.cantBreak(ModUtils.NEXUS_FACTORY.getFake(event.world), position[0], position[1], position[2]))
+						fireBlocks.add(position);
+				}
+			}
+		}
+
+		for (int[] position : fireBlocks)
+			event.world.setBlock(position[0], position[1], position[2], Blocks.fire);
+	}
+
 	private boolean spawnFire(EntityPlayer player)
 	{
-		Random rnd = player.getRNG();
-		int x = (int) Math.round(player.posX) - 5 + rnd.nextInt(12);
-		int y = (int) Math.round(player.posY) - 5 + rnd.nextInt(12);
-		int z = (int) Math.round(player.posZ) - 5 + rnd.nextInt(12);
+		int[] position = this.getFirePosition(player.getRNG(), player);
+		if (position == null || EventUtils.cantBreak(player, position[0], position[1], position[2]))
+			return false;
+		return player.worldObj.setBlock(position[0], position[1], position[2], Blocks.fire);
+	}
+
+	private int[] getFirePosition(Random random, Entity entity)
+	{
+		int x = (int) Math.round(entity.posX) - 5 + random.nextInt(12);
+		int y = (int) Math.round(entity.posY) - 5 + random.nextInt(12);
+		int z = (int) Math.round(entity.posZ) - 5 + random.nextInt(12);
 
 		if (y < 1)
 			y = 1;
-		if (y > player.worldObj.getActualHeight())
-			y = player.worldObj.getActualHeight() - 2;
-
-		// TODO gamerforEA add condition [2]
-		if (this.canBurn(player.worldObj, x, y, z) && !EventUtils.cantBreak(player, x, y, z))
-			return player.worldObj.setBlock(x, y, z, Blocks.fire);
-		return false;
+		if (y > entity.worldObj.getActualHeight())
+			y = entity.worldObj.getActualHeight() - 2;
+		return this.canBurn(entity.worldObj, x, y, z) ? new int[] { x, y, z } : null;
 	}
 
 	private boolean canBurn(World world, int x, int y, int z)
 	{
-		if (world.getBlock(x, y, z) != Blocks.air)
+		if (!world.blockExists(x, y, z) || world.getBlock(x, y, z) != Blocks.air)
 			return false;
 		for (ForgeDirection side : ForgeDirection.VALID_DIRECTIONS)
 		{
 			int sx = MiscTools.getXOnSide(x, side);
 			int sy = MiscTools.getYOnSide(y, side);
 			int sz = MiscTools.getZOnSide(z, side);
-			if (!world.isAirBlock(sx, sy, sz))
+			if (world.blockExists(sx, sy, sz) && !world.isAirBlock(sx, sy, sz))
 			{
 				Block block = WorldPlugin.getBlock(world, sx, sy, sz);
 				if (block != Blocks.fire)

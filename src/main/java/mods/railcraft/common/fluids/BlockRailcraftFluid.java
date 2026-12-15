@@ -8,6 +8,7 @@
  */
 package mods.railcraft.common.fluids;
 
+import com.gamerforea.eventhelper.util.EventUtils;
 import com.gamerforea.eventhelper.util.ExplosionByPlayer;
 import com.gamerforea.railcraft.ModUtils;
 import cpw.mods.fml.client.FMLClientHandler;
@@ -16,6 +17,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import mods.railcraft.client.particles.EntityDropParticleFX;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
+import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.client.particle.EntityFX;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.util.IIcon;
@@ -97,9 +99,11 @@ public class BlockRailcraftFluid extends BlockFluidClassic
 		super.onNeighborBlockChange(world, x, y, z, block);
 		if (this.flammable && world.provider.dimensionId == -1)
 		{
-			// TODO gamerforEA use ExplosionByPlayer
-			ExplosionByPlayer.newExplosion(ModUtils.NEXUS_FACTORY.getFake(world), world, null, x, y, z, 4F, true, true);
+			EntityPlayer fakePlayer = ModUtils.NEXUS_FACTORY.getFake(world);
+			if (EventUtils.cantBreak(fakePlayer, x, y, z))
+				return;
 
+			ExplosionByPlayer.newExplosion(fakePlayer, world, null, x, y, z, 4F, true, true);
 			world.setBlockToAir(x, y, z);
 		}
 	}
