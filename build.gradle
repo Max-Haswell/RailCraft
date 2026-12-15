@@ -11,7 +11,7 @@ buildscript {
 		}
 	}
 	dependencies {
-		classpath 'net.minecraftforge.gradle:ForgeGradle:1.2-SNAPSHOT'
+		classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT'
 	}
 }
 
@@ -21,13 +21,13 @@ repositories {
 	}
 }
 
-apply plugin: 'forge'
+apply plugin: 'net.minecraftforge.gradle.forge'
 
 [compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
 
-// ForgeGradle 1.2 is the last ForgeGradle line for Minecraft 1.7.10.
+// ForgeGradle 2.3 is the latest ForgeGradle line retaining Minecraft 1.7.10 support.
 // Gradle 2.14.1 is the final Gradle 2.x release and runs on Java 8.
-version = "1.7.10-9.12.2.2"
+version = "1.7.10-9.12.2.3"
 group = "mods.railcraft"
 archivesBaseName = "Railcraft"
 
