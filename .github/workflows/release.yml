@@ -35,6 +35,13 @@ jobs:
             while IFS= read -r line; do
               echo "::error::$line"
             done <<< "$diagnostic"
+            cache_dir="$HOME/.gradle/caches/minecraft/net/minecraftforge/forge/1.7.10-10.13.4.1614-1.7.10/userdev"
+            cache_files=$(find "$cache_dir" -maxdepth 1 -type f -printf '%f (%s bytes) ' 2>/dev/null)
+            echo "::error::EXTRACTED_USERDEV=$cache_files"
+            for archive in $(find "$HOME/.gradle/caches/modules-2/files-2.1/net.minecraftforge/forge" -type f -iname '*userdev*.jar' 2>/dev/null); do
+              entries=$(jar tf "$archive" | grep -E '(^|/)(classes.jar|dev.json|patches.zip)$' | tr '\n' ',')
+              echo "::error::USERDEV_ARCHIVE=$archive ENTRIES=$entries"
+            done
             exit "$result"
           fi
 
