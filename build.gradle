@@ -26,6 +26,10 @@ repositories {
 		name = "gtnhPublic"
 		url = "https://nexus.gtnewhorizons.com/repository/public/"
 	}
+	maven {
+		name = "ic2"
+		url = "https://maven.ic2.player.to/"
+	}
 }
 
 apply plugin: 'forge'
