@@ -8,6 +8,8 @@
  */
 package mods.railcraft.common.carts;
 
+import java.util.List;
+
 import com.gamerforea.eventhelper.fake.FakePlayerContainer;
 import com.gamerforea.eventhelper.fake.FakePlayerContainerEntity;
 import com.gamerforea.railcraft.ModUtils;
@@ -26,10 +28,6 @@ import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.event.entity.minecart.MinecartInteractEvent;
 
-import mods.railcraft.api.carts.IItemCart;
-import mods.railcraft.common.blocks.tracks.EnumTrackMeta;
-import mods.railcraft.common.plugins.forge.LocalizationPlugin;
-import mods.railcraft.common.util.misc.Game;
 
 /**
  * It also contains some generic code that most carts will find useful.

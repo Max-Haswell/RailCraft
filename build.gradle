@@ -22,6 +22,10 @@ repositories {
 		url = "https://maven.minecraftforge.net"
 	}
 	mavenCentral()
+	maven {
+		name = "gtnhPublic"
+		url = "https://nexus.gtnewhorizons.com/repository/public/"
+	}
 }
 
 apply plugin: 'forge'
@@ -83,6 +87,9 @@ task verifyUpstreamLibraries {
 
 dependencies {
 	compile files(railcraftDevJar)
+	// The GTNH development jar deliberately does not embed these optional mod APIs.
+	compile 'com.github.GTNewHorizons:BuildCraft:7.1.63:dev'
+	compile 'net.industrial-craft:industrialcraft-2:2.2.828-experimental:dev'
 	eventHelper files(eventHelperDevJar)
 }
 
