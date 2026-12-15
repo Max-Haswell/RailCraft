@@ -3,7 +3,7 @@ buildscript {
 		mavenCentral()
 		maven {
 			name = "forge"
-			url = "http://files.minecraftforge.net/maven"
+			url = "https://maven.minecraftforge.net"
 		}
 		maven {
 			name = "sonatype"
@@ -25,8 +25,10 @@ apply plugin: 'forge'
 
 [compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
 
-version = "1.7.10-9.12.2.0"
-group= "mods.railcraft"
+// ForgeGradle 1.2 is the last ForgeGradle line for Minecraft 1.7.10.
+// Gradle 2.14.1 is the final Gradle 2.x release and runs on Java 8.
+version = "1.7.10-9.12.2.1"
+group = "mods.railcraft"
 archivesBaseName = "Railcraft"
 
 sourceCompatibility = targetCompatibility = '1.8'
@@ -39,12 +41,47 @@ minecraft {
 	runDir = "eclipse"
 }
 
-dependencies {
-	compile name: 'EventHelper-1.7.10-1.10-dev'
-	compile name: archivesBaseName + '-' + version + '-dev'
+configurations {
+	// Only the server build compiles against the real EventHelper mod.
+	eventHelper
 }
 
-jar {
-	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-	from zipTree('lib/' + archivesBaseName + '-' + version + '.jar')
+dependencies {
+	compile name: archivesBaseName + '-1.7.10-9.12.2.0-dev'
+	eventHelper name: 'EventHelper-1.7.10-1.10-dev'
 }
+
+// The normal output is the server distribution and is linked to EventHelper.
+compileJava.classpath += configurations.eventHelper
+
+jar {
+	classifier = 'server'
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+	from zipTree('lib/' + archivesBaseName + '-1.7.10-9.12.2.0.jar')
+}
+
+// Compile a second, client-only distribution against the compatibility layer
+// in src/client/java. That layer disables EventHelper integrations while
+// retaining vanilla fake-player actions.
+task compileClientJava(type: JavaCompile, dependsOn: compileJava) {
+	source = sourceSets.main.allJava + fileTree('src/client/java')
+	classpath = compileJava.classpath - configurations.eventHelper
+	destinationDir = file("$buildDir/classes/client")
+	sourceCompatibility = targetCompatibility = '1.8'
+	options.encoding = 'UTF-8'
+}
+
+task clientJar(type: Jar, dependsOn: compileClientJava) {
+	classifier = 'client'
+	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+	from compileClientJava.destinationDir
+	from sourceSets.main.resources
+	from zipTree('lib/' + archivesBaseName + '-1.7.10-9.12.2.0.jar')
+}
+
+// ForgeGradle remaps custom production JAR tasks as well as the default jar.
+reobf {
+	clientJar {}
+}
+
+build.dependsOn clientJar

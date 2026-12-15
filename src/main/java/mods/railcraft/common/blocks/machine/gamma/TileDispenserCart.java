@@ -144,17 +144,15 @@ public class TileDispenserCart extends TileMachineItem
 							float rx = MiscTools.getRand().nextFloat() * 0.8F + 0.1F;
 							float ry = MiscTools.getRand().nextFloat() * 0.8F + 0.1F;
 							float rz = MiscTools.getRand().nextFloat() * 0.8F + 0.1F;
-							EntityItem item = new EntityItem(this.worldObj, x + rx, y + ry, z + rz, cartStack);
+							EntityItem item = new EntityItem(this.worldObj, x + rx, y + ry, z + rz, cartStack.copy());
 							float factor = 0.05F;
 							item.motionX = (float) MiscTools.getRand().nextGaussian() * factor;
 							item.motionY = (float) MiscTools.getRand().nextGaussian() * factor + 0.2F;
 							item.motionZ = (float) MiscTools.getRand().nextGaussian() * factor;
 
-							// TODO gamerforEA code replace (dupe fix), old code: if (this.worldObj.spawnEntityInWorld(item))
-							this.worldObj.spawnEntityInWorld(item);
-							// TODO gamerforEA code end
-
-							this.setInventorySlotContents(ii, null);
+							// Spawn a copy so a rejected spawn cannot duplicate or consume the inventory stack.
+							if (this.worldObj.spawnEntityInWorld(item))
+								this.setInventorySlotContents(ii, null);
 						}
 					}
 				}
