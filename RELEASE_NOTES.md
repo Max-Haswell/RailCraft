@@ -5,7 +5,7 @@
 | 1 | Возвращено возгорание рядом с выброшенными Firestone; критерий горения снова определяется интерфейсом `IItemFirestoneBurning`. | [222fb50](https://github.com/Max-Haswell/RailCraft/commit/222fb50) |
 | 2 | Восстановлено действие настройки `firestoneIgnitesBlocks`, отключающей автоматическое возгорание. | [222fb50](https://github.com/Max-Haswell/RailCraft/commit/222fb50) |
 | 3 | Проверка доступности чанков перед поиском места для огня предотвращает загрузку незагруженных чанков. | [222fb50](https://github.com/Max-Haswell/RailCraft/commit/222fb50) |
-| 4 | Защита регионов теперь применяется к самому блоку горючей жидкости, который удаляется после взрыва. | [222fb50](https://github.com/Max-Haswell/RailCraft/commit/222fb50) |
+| 4 | Защита регионов теперь применяется к самому блоку горючей жидкости, который удаляется после взрыва. | [51998e1](https://github.com/Max-Haswell/RailCraft/commit/51998e1) |
 
 ---
 
