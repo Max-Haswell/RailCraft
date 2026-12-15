@@ -220,7 +220,8 @@ public class EntityCartUndercutter extends CartMaintenancePatternBase
 			if (existItem.getHasSubtypes())
 				existMeta = existItem.getMetadata(stack.getItemDamage());
 			Block stackBlock = InvTools.getBlockFromStack(stack);
-			return stackBlock == block && (existMeta == OreDictionary.WILDCARD_VALUE || meta == existMeta) || stackBlock == Blocks.dirt && stackBlock == Blocks.grass;
+			return (stackBlock == block && (existMeta == OreDictionary.WILDCARD_VALUE || meta == existMeta))
+					|| (stackBlock == Blocks.dirt && block == Blocks.grass);
 		}
 		return false;
 	}
