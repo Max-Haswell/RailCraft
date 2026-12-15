@@ -1,13 +1,13 @@
 # RailCraft-FakePlayers
 
-RailCraft **v9.18.2-GTNH-v9** for Minecraft 1.7.10 / Forge 10.13.4.1614, based on **GTNewHorizons Railcraft 9.18.2**. The fork retains its EventHelper-backed fake-player ownership, protection checks, and server integrations. It also carries forward the existing configuration and compatibility fixes.
+RailCraft **v9.18.2-GTNH-v10** for Minecraft 1.7.10 / Forge 10.13.4.1614, based on **GTNewHorizons Railcraft 9.18.2**. The fork retains its EventHelper-backed fake-player ownership, protection checks, and server integrations. It also carries forward the existing configuration and compatibility fixes.
 
 ## Distributions
 
 The build produces two JARs in `build/libs/`:
 
-- `Railcraft-v9.18.2-GTNH-v9-server.jar` — server build. It links against and requires the separate **EventHelper 1.13.8** mod; EventHelper is not bundled.
-- `Railcraft-v9.18.2-GTNH-v9-client.jar` — standalone client build. EventHelper protection/config hooks are no-ops, and the JAR includes compatibility shims. Do not install this client artifact on a dedicated server or combine it with EventHelper in a client instance.
+- `Railcraft-v9.18.2-GTNH-v10-server.jar` — server build. It links against and requires the separate **EventHelper 1.13.8** mod; EventHelper is not bundled.
+- `Railcraft-v9.18.2-GTNH-v10-client.jar` — standalone client build. EventHelper protection/config hooks are no-ops, and the JAR includes compatibility shims. Do not install this client artifact on a dedicated server or combine it with EventHelper in a client instance.
 
 Both artifacts target Minecraft 1.7.10 and Java 8 bytecode.
 

@@ -49,8 +49,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          server=build/libs/Railcraft-v9.18.2-GTNH-v9-server.jar
-          client=build/libs/Railcraft-v9.18.2-GTNH-v9-client.jar
+          server=build/libs/Railcraft-v9.18.2-GTNH-v10-server.jar
+          client=build/libs/Railcraft-v9.18.2-GTNH-v10-client.jar
           test -s "$server"
           test -s "$client"
           jar tf "$server" > server-entries.txt
@@ -61,17 +61,17 @@ jobs:
           grep -qx 'com/gamerforea/eventhelper/fake/FakePlayerContainer.class' client-entries.txt
           ! grep -q '^com/gamerforea/eventhelper/' server-entries.txt
           ! grep -q '^com/gamerforea/eventhelper/EventHelper.class$' client-entries.txt
-          javap -classpath "$server" -constants mods.railcraft.common.core.Tags | grep -F '"9.18.2.7"'
-          javap -classpath "$client" -constants mods.railcraft.common.core.Tags | grep -F '"9.18.2.7"'
+          javap -classpath "$server" -constants mods.railcraft.common.core.Tags | grep -F '"9.18.2.8"'
+          javap -classpath "$client" -constants mods.railcraft.common.core.Tags | grep -F '"9.18.2.8"'
 
       - name: Publish release assets
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          name: Railcraft - v9.18.2-GTNH-v9
+          name: Railcraft - v9.18.2-GTNH-v10
           generate_release_notes: false
           body_path: RELEASE_NOTES.md
           fail_on_unmatched_files: true
           files: |
-            build/libs/Railcraft-v9.18.2-GTNH-v9-server.jar
-            build/libs/Railcraft-v9.18.2-GTNH-v9-client.jar
+            build/libs/Railcraft-v9.18.2-GTNH-v10-server.jar
+            build/libs/Railcraft-v9.18.2-GTNH-v10-client.jar

@@ -22,6 +22,7 @@ import mods.railcraft.common.util.inventory.InvTools;
 import mods.railcraft.common.util.misc.MiscTools;
 import net.minecraft.block.*;
 import net.minecraft.client.renderer.texture.IIconRegister;
+import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.item.EntityMinecart;
@@ -178,7 +179,7 @@ public class ItemCrowbar extends ItemTool implements IToolCrowbar, IBoxable, ITo
 					int level = EnchantmentHelper.getEnchantmentLevel(RailcraftEnchantments.destruction.effectId, stack) * 2 + 1;
 					if (level > 0)
 						// TODO gamerforEA add EntityPlayer parameter
-						this.checkBlocks(player, world, level, x, y, z);
+						this.checkBlocks(player, stack, world, level, x, y, z);
 				}
 			}
 		return super.onBlockDestroyed(stack, world, block, x, y, z, entity);
@@ -267,16 +268,17 @@ public class ItemCrowbar extends ItemTool implements IToolCrowbar, IBoxable, ITo
 		info.add(LocalizationPlugin.translate("item.railcraft.tool.crowbar.tip"));
 	}
 
-	private void removeAndDrop(World world, int x, int y, int z, Block block)
+	private void removeAndDrop(World world, int x, int y, int z, Block block, ItemStack tool)
 	{
 		int meta = WorldPlugin.getBlockMetadata(world, x, y, z);
-		List<ItemStack> drops = block.getDrops(world, x, y, z, meta, 0);
+		int fortune = tool == null ? 0 : EnchantmentHelper.getEnchantmentLevel(Enchantment.fortune.effectId, tool);
+		List<ItemStack> drops = block.getDrops(world, x, y, z, meta, fortune);
 		InvTools.dropItems(drops, world, x, y, z);
 		world.setBlockToAir(x, y, z);
 	}
 
 	// TODO gamerforEA add EntityPlayer parameter
-	private void removeExtraBlocks(EntityPlayer player, World world, int level, int x, int y, int z, Block block)
+	private void removeExtraBlocks(EntityPlayer player, ItemStack tool, World world, int level, int x, int y, int z, Block block)
 	{
 		if (level > 0)
 		{
@@ -285,60 +287,61 @@ public class ItemCrowbar extends ItemTool implements IToolCrowbar, IBoxable, ITo
 				return;
 			// TODO gamerforEA code end
 
-			this.removeAndDrop(world, x, y, z, block);
+			this.removeAndDrop(world, x, y, z, block, tool);
 
 			// TODO gamerforEA add EntityPlayer parameter
-			this.checkBlocks(player, world, level, x, y, z);
+			this.checkBlocks(player, tool, world, level, x, y, z);
 		}
 	}
 
 	// TODO gamerforEA add EntityPlayer parameter
-	private void checkBlock(EntityPlayer player, World world, int level, int x, int y, int z)
+	private void checkBlock(EntityPlayer player, ItemStack tool, World world, int level, int x, int y, int z)
 	{
+		if (!world.blockExists(x, y, z))
+			return;
 		Block block = WorldPlugin.getBlock(world, x, y, z);
-		if (TrackTools.isRailBlock(block) || block instanceof BlockTrackElevator || block.isToolEffective("crowbar", WorldPlugin.getBlockMetadata(world, x, y, z)))
-			// TODO gamerforEA add EntityPlayer parameter
-			this.removeExtraBlocks(player, world, level - 1, x, y, z, block);
+		if (block != null && (TrackTools.isRailBlock(block) || block instanceof BlockTrackElevator || block.isToolEffective("crowbar", WorldPlugin.getBlockMetadata(world, x, y, z))))
+			this.removeExtraBlocks(player, tool, world, level - 1, x, y, z, block);
 	}
 
 	// TODO gamerforEA add EntityPlayer parameter
-	private void checkBlocks(EntityPlayer player, World world, int level, int x, int y, int z)
+	private void checkBlocks(EntityPlayer player, ItemStack tool, World world, int level, int x, int y, int z)
 	{
 		//NORTH
-		this.checkBlock(player, world, level, x, y, z - 1); // TODO gamerforEA add EntityPlayer parameter
-		this.checkBlock(player, world, level, x, y + 1, z - 1); // TODO gamerforEA add EntityPlayer parameter
-		this.checkBlock(player, world, level, x, y - 1, z - 1); // TODO gamerforEA add EntityPlayer parameter
+		this.checkBlock(player, tool, world, level, x, y, z - 1); // TODO gamerforEA add EntityPlayer parameter
+		this.checkBlock(player, tool, world, level, x, y + 1, z - 1); // TODO gamerforEA add EntityPlayer parameter
+		this.checkBlock(player, tool, world, level, x, y - 1, z - 1); // TODO gamerforEA add EntityPlayer parameter
 		//SOUTH
-		this.checkBlock(player, world, level, x, y, z + 1); // TODO gamerforEA add EntityPlayer parameter
-		this.checkBlock(player, world, level, x, y + 1, z + 1); // TODO gamerforEA add EntityPlayer parameter
-		this.checkBlock(player, world, level, x, y - 1, z + 1); // TODO gamerforEA add EntityPlayer parameter
+		this.checkBlock(player, tool, world, level, x, y, z + 1); // TODO gamerforEA add EntityPlayer parameter
+		this.checkBlock(player, tool, world, level, x, y + 1, z + 1); // TODO gamerforEA add EntityPlayer parameter
+		this.checkBlock(player, tool, world, level, x, y - 1, z + 1); // TODO gamerforEA add EntityPlayer parameter
 		//EAST
-		this.checkBlock(player, world, level, x + 1, y, z); // TODO gamerforEA add EntityPlayer parameter
-		this.checkBlock(player, world, level, x + 1, y + 1, z); // TODO gamerforEA add EntityPlayer parameter
-		this.checkBlock(player, world, level, x + 1, y - 1, z); // TODO gamerforEA add EntityPlayer parameter
+		this.checkBlock(player, tool, world, level, x + 1, y, z); // TODO gamerforEA add EntityPlayer parameter
+		this.checkBlock(player, tool, world, level, x + 1, y + 1, z); // TODO gamerforEA add EntityPlayer parameter
+		this.checkBlock(player, tool, world, level, x + 1, y - 1, z); // TODO gamerforEA add EntityPlayer parameter
 		//WEST
-		this.checkBlock(player, world, level, x - 1, y, z); // TODO gamerforEA add EntityPlayer parameter
-		this.checkBlock(player, world, level, x - 1, y + 1, z); // TODO gamerforEA add EntityPlayer parameter
-		this.checkBlock(player, world, level, x - 1, y - 1, z); // TODO gamerforEA add EntityPlayer parameter
+		this.checkBlock(player, tool, world, level, x - 1, y, z); // TODO gamerforEA add EntityPlayer parameter
+		this.checkBlock(player, tool, world, level, x - 1, y + 1, z); // TODO gamerforEA add EntityPlayer parameter
+		this.checkBlock(player, tool, world, level, x - 1, y - 1, z); // TODO gamerforEA add EntityPlayer parameter
 		//UP_DOWN
-		this.checkBlock(player, world, level, x, y + 1, z); // TODO gamerforEA add EntityPlayer parameter
-		this.checkBlock(player, world, level, x, y - 1, z); // TODO gamerforEA add EntityPlayer parameter
+		this.checkBlock(player, tool, world, level, x, y + 1, z); // TODO gamerforEA add EntityPlayer parameter
+		this.checkBlock(player, tool, world, level, x, y - 1, z); // TODO gamerforEA add EntityPlayer parameter
 	}
 
 	// TODO gamerforEA code start
 	private void removeExtraBlocks(World world, int level, int x, int y, int z, Block block)
 	{
-		this.removeExtraBlocks(ModUtils.NEXUS_FACTORY.getFake(world), world, level, x, y, z, block);
+		this.removeExtraBlocks(ModUtils.NEXUS_FACTORY.getFake(world), null, world, level, x, y, z, block);
 	}
 
 	private void checkBlock(World world, int level, int x, int y, int z)
 	{
-		this.checkBlock(ModUtils.NEXUS_FACTORY.getFake(world), world, level, x, y, z);
+		this.checkBlock(ModUtils.NEXUS_FACTORY.getFake(world), null, world, level, x, y, z);
 	}
 
 	private void checkBlocks(World world, int level, int x, int y, int z)
 	{
-		this.checkBlocks(ModUtils.NEXUS_FACTORY.getFake(world), world, level, x, y, z);
+		this.checkBlocks(ModUtils.NEXUS_FACTORY.getFake(world), null, world, level, x, y, z);
 	}
 	// TODO gamerforEA code end
 }

@@ -209,8 +209,12 @@ public abstract class RailcraftTileEntity extends TileEntity implements INetwork
 		super.writeToNBT(data);
 		if (this.owner.getName() != null)
 			data.setString("owner", this.owner.getName());
+		else
+			data.removeTag("owner");
 		if (this.owner.getId() != null)
 			data.setString("ownerId", this.owner.getId().toString());
+		else
+			data.removeTag("ownerId");
 
 		MiscTools.writeUUID(data, "uuid", this.uuid);
 

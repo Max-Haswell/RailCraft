@@ -75,8 +75,12 @@ public abstract class CartTools
 			NBTTagCompound data = cart.getEntityData();
 			if (owner.getName() != null)
 				data.setString("owner", owner.getName());
+			else
+				data.removeTag("owner");
 			if (owner.getId() != null)
 				data.setString("ownerId", owner.getId().toString());
+			else
+				data.removeTag("ownerId");
 
 			// TODO gamerforEA code start
 			if (cart instanceof CartBase)
