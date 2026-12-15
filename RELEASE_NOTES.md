@@ -1,11 +1,6 @@
-### Внесённые изменения
+### Исправления в v4
 
-| # | Описание изменения | Коммит |
-|---:|---|---|
-| 1 | Обновлена база Railcraft до GTNH 9.18.2; сохранены fake-player ownership и защита EventHelper. | [2704a21](https://github.com/Max-Haswell/RailCraft/commit/2704a21) · [65de447](https://github.com/Max-Haswell/RailCraft/commit/65de447) |
-| 2 | Обновлена серверная интеграция EventHelper до 1.13.8; версии библиотек закреплены и проверяются по SHA-256 при сборке. | [2704a21](https://github.com/Max-Haswell/RailCraft/commit/2704a21) · [9674bbc](https://github.com/Max-Haswell/RailCraft/commit/9674bbc) |
-| 3 | Сохранены отдельные client/server JAR. Клиентская сборка не содержит EventHelper и отключает его protection/config hooks. | [65de447](https://github.com/Max-Haswell/RailCraft/commit/65de447) |
-| 4 | Проверено состояние fake-player профиля при чтении/записи NBT; устранено сохранение устаревшего профиля при отсутствии или повреждении NBT-данных. | Исправление в v4 |
+- Исправлена обработка fake-player-профиля при чтении и записи NBT: отсутствие, неполные или некорректные данные больше не оставляют устаревший профиль.
 
 ---
 
