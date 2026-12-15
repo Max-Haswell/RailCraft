@@ -34,7 +34,7 @@ apply plugin: 'net.minecraftforge.gradle.forge'
 
 // ForgeGradle 2.1 is the newest ForgeGradle line supporting Minecraft 1.7.10.
 // Gradle 2.14.1 is the final Gradle 2.x release and runs on Java 8.
-version = "1.7.10-9.12.2.6"
+version = "1.7.10-9.12.2.7"
 group = "mods.railcraft"
 archivesBaseName = "Railcraft"
 
@@ -43,11 +43,35 @@ compileJava {
 	sourceCompatibility = targetCompatibility = '1.8'
 }
 
+def minecraftForgeVersion = "1.7.10-10.13.4.1614-1.7.10"
+
 minecraft {
-	version = "1.7.10-10.13.4.1614-1.7.10"
+	version = minecraftForgeVersion
 	mappings = "stable_12"
 	runDir = "eclipse"
 }
+
+// ForgeGradle 2.1 expects classes.jar, while the current 1.7.10 userdev
+// package names the identical auxiliary class archive binaries.jar.
+task normalizeForgeUserdev {
+	dependsOn 'extractUserdev'
+	doLast {
+		File userdevDir = new File(gradle.gradleUserHomeDir, "caches/minecraft/net/minecraftforge/forge/${minecraftForgeVersion}/userdev")
+		File classesJar = new File(userdevDir, 'classes.jar')
+		File binariesJar = new File(userdevDir, 'binaries.jar')
+		if (!classesJar.isFile()) {
+			if (!binariesJar.isFile())
+				throw new GradleException("Forge userdev payload is missing both classes.jar and binaries.jar in ${userdevDir}")
+			project.copy {
+				from binariesJar
+				into userdevDir
+				rename { 'classes.jar' }
+			}
+		}
+	}
+}
+
+tasks.getByName('applyBinaryPatches').dependsOn normalizeForgeUserdev
 
 configurations {
 	// Only the server build compiles against the real EventHelper mod.
