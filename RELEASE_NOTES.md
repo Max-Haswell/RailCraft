@@ -2,18 +2,17 @@
 
 | # | Описание изменения | Коммит |
 |---:|---|---|
-| 1 | Проверка свободного места теперь учитывает конкретную жидкость и не принимает контейнер, зарегистрированный только для другой жидкости. | [3669980](https://github.com/Max-Haswell/RailCraft/commit/3669980) |
-| 2 | Ведро с жидкостью не становится пустым, если размещение блока жидкости не удалось. | [3669980](https://github.com/Max-Haswell/RailCraft/commit/3669980) |
-| 3 | Firestone тратит прочность и воспроизводит звук только после успешной переплавки блока или установки огня. | [3669980](https://github.com/Max-Haswell/RailCraft/commit/3669980) |
-| 4 | Проходческий бур списывает балласт только после успешного размещения блока. | [3669980](https://github.com/Max-Haswell/RailCraft/commit/3669980) |
-| 5 | Бур больше не удаляет заменяемый блок, если в инвентаре нет рельсов для укладки. | [3669980](https://github.com/Max-Haswell/RailCraft/commit/3669980) |
+| 1 | Возвращено возгорание рядом с выброшенными Firestone; критерий горения снова определяется интерфейсом `IItemFirestoneBurning`. | [222fb50](https://github.com/Max-Haswell/RailCraft/commit/222fb50) |
+| 2 | Восстановлено действие настройки `firestoneIgnitesBlocks`, отключающей автоматическое возгорание. | [222fb50](https://github.com/Max-Haswell/RailCraft/commit/222fb50) |
+| 3 | Проверка доступности чанков перед поиском места для огня предотвращает загрузку незагруженных чанков. | [222fb50](https://github.com/Max-Haswell/RailCraft/commit/222fb50) |
+| 4 | Защита регионов теперь применяется к самому блоку горючей жидкости, который удаляется после взрыва. | [222fb50](https://github.com/Max-Haswell/RailCraft/commit/222fb50) |
 
 ---
 
 ### Установка
 
 1. Установите Minecraft 1.7.10 и совместимый Forge (сборка использует Forge 10.13.4.1614).
-2. На клиент поместите `Railcraft-v9.18.2-GTNH-v8-client.jar` в папку `mods`.
-3. На сервер поместите `Railcraft-v9.18.2-GTNH-v8-server.jar` в папку `mods` вместо клиентского JAR.
+2. На клиент поместите `Railcraft-v9.18.2-GTNH-v9-client.jar` в папку `mods`.
+3. На сервер поместите `Railcraft-v9.18.2-GTNH-v9-server.jar` в папку `mods` вместо клиентского JAR.
 4. Установите на сервер [EventHelper](https://github.com/Max-Haswell/EventHelper/releases/tag/1.7.10-1.13.8). Клиентская сборка EventHelper не требует.
 5. Удалите предыдущие версии Railcraft на клиенте и сервере, если они установлены.
