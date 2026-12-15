@@ -25,12 +25,16 @@ jobs:
         shell: bash
         run: |
           set +e
-          bash gradlew --no-daemon clean build --stacktrace 2>&1 | tee build.log
+          bash gradlew --no-daemon clean build 2>&1 | tee build.log
           result=${PIPESTATUS[0]}
           if [ "$result" -ne 0 ]; then
-            tail -n 45 build.log | while IFS= read -r line; do
+            diagnostic=$(awk '/^\* What went wrong:/ { show=1; next } show && NF { print; count++; if (count == 8) exit }' build.log)
+            if [ -z "$diagnostic" ]; then
+              diagnostic=$(grep '^FAILURE:' build.log | tail -n 1)
+            fi
+            while IFS= read -r line; do
               echo "::error::$line"
-            done
+            done <<< "$diagnostic"
             exit "$result"
           fi
 
