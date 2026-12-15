@@ -261,7 +261,10 @@ public class TileForceTrackEmitter extends TileMachineBase implements IElectricG
 
 	private void removeTrack(int x, int y, int z)
 	{
-		if (WorldPlugin.blockExists(this.worldObj, x, y, z) && TrackTools.isTrackAt(this.worldObj, x, y, z, EnumTrack.FORCE))
+		if (!WorldPlugin.blockExists(this.worldObj, x, y, z))
+			return;
+
+		if (TrackTools.isTrackAt(this.worldObj, x, y, z, EnumTrack.FORCE))
 		{
 			// TODO gamerforEA code start
 			if (this.fake.cantBreak(x, y, z))
