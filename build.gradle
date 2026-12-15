@@ -107,6 +107,7 @@ compileJava.dependsOn verifyUpstreamLibraries
 compileJava.classpath += configurations.eventHelper
 
 jar {
+	archiveName = 'Railcraft-v9.18.2-GTNH-v3-server.jar'
 	classifier = 'server'
 	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 	from zipTree(railcraftRuntimeJar)
@@ -123,6 +124,7 @@ task compileClientJava(type: JavaCompile, dependsOn: compileJava) {
 }
 
 task clientJar(type: Jar, dependsOn: compileClientJava) {
+	archiveName = 'Railcraft-v9.18.2-GTNH-v3-client.jar'
 	classifier = 'client'
 	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 	from compileClientJava.destinationDir
