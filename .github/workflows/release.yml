@@ -13,16 +13,26 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Check out tagged source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Java 8
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '8'
 
       - name: Build server and client distributions
-        run: bash gradlew --no-daemon clean build
+        shell: bash
+        run: |
+          set +e
+          bash gradlew --no-daemon clean build --stacktrace 2>&1 | tee build.log
+          result=${PIPESTATUS[0]}
+          if [ "$result" -ne 0 ]; then
+            tail -n 45 build.log | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+            exit "$result"
+          fi
 
       - name: Publish release assets
         uses: softprops/action-gh-release@v2
