@@ -119,7 +119,6 @@ public class ItemBucketRailcraft extends Item
 			world.func_147480_a(x, y, z, true);
 
 		Block block = this.fluid.getBlock();
-		world.setBlock(x, y, z, block, block instanceof BlockFluidFinite ? 15 : 0, 3);
-		return true;
+		return world.setBlock(x, y, z, block, block instanceof BlockFluidFinite ? 15 : 0, 3);
 	}
 }

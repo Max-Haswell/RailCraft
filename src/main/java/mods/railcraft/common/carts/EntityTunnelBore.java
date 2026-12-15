@@ -684,9 +684,11 @@ public class EntityTunnelBore extends CartContainerBase implements IInventory, I
 								return false;
 							// TODO gamerforEA code end
 
-							this.invBallast.decrStackSize(inv, 1);
-							this.worldObj.setBlock(i, j, k, InvTools.getBlockFromStack(stack), stack.getItemDamage(), 3);
-							return true;
+							if (this.worldObj.setBlock(i, j, k, InvTools.getBlockFromStack(stack), stack.getItemDamage(), 3))
+							{
+								this.invBallast.decrStackSize(inv, 1);
+								return true;
+							}
 						}
 					}
 					return false;
@@ -713,24 +715,30 @@ public class EntityTunnelBore extends CartContainerBase implements IInventory, I
 		// TODO gamerforEA code end
 
 		Block block = this.worldObj.getBlock(x, y, z);
-		if (replaceableBlocks.contains(block))
-			this.worldObj.func_147480_a(x, y, z, true);
+		boolean replaceable = replaceableBlocks.contains(block);
+		if ((!this.worldObj.isAirBlock(x, y, z) && !replaceable)
+				|| !this.worldObj.isSideSolid(x, y - 1, z, ForgeDirection.UP))
+			return false;
 
-		if (this.worldObj.isAirBlock(x, y, z) && this.worldObj.isSideSolid(x, y - 1, z, ForgeDirection.UP))
-			for (int inv = 0; inv < this.invRails.getSizeInventory(); inv++)
+		for (int inv = 0; inv < this.invRails.getSizeInventory(); inv++)
+		{
+			ItemStack stack = this.invRails.getStackInSlot(inv);
+			if (stack == null)
+				continue;
+
+			if (replaceable)
+				this.worldObj.func_147480_a(x, y, z, true);
+			if (!this.worldObj.isAirBlock(x, y, z))
+				return false;
+
+			boolean placed = RailTools.placeRailAt(stack, this.worldObj, x, y, z);
+			if (placed)
 			{
-				ItemStack stack = this.invRails.getStackInSlot(inv);
-				if (stack != null)
-				{
-					boolean placed = RailTools.placeRailAt(stack, this.worldObj, x, y, z);
-					if (placed)
-					{
-						this.worldObj.setBlockMetadataWithNotify(x, y, z, meta.ordinal(), 3);
-						this.invRails.decrStackSize(inv, 1);
-					}
-					return placed;
-				}
+				this.worldObj.setBlockMetadataWithNotify(x, y, z, meta.ordinal(), 3);
+				this.invRails.decrStackSize(inv, 1);
 			}
+			return placed;
+		}
 		return false;
 	}
 

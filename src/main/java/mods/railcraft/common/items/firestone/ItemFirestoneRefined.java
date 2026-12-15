@@ -137,7 +137,8 @@ public class ItemFirestoneRefined extends ItemFirestoneBase
 						// TODO gamerforEA cod end
 
 						int meta = !cooked.getItem().getHasSubtypes() ? 0 : cooked.getItem().getMetadata(cooked.getItemDamage());
-						world.setBlock(x, y, z, InvTools.getBlockFromStack(cooked), meta, 3);
+						if (!world.setBlock(x, y, z, InvTools.getBlockFromStack(cooked), meta, 3))
+							return false;
 						world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, "fire.ignite", 1.0F, itemRand.nextFloat() * 0.4F + 0.8F);
 						stack.damageItem(1, player);
 						return true;
@@ -171,8 +172,9 @@ public class ItemFirestoneRefined extends ItemFirestoneBase
 				return false;
 			// TODO gamerforEA cod end
 
+			if (!world.setBlock(x, y, z, Blocks.fire))
+				return false;
 			world.playSoundEffect(x + 0.5D, y + 0.5D, z + 0.5D, "fire.ignite", 1.0F, itemRand.nextFloat() * 0.4F + 0.8F);
-			world.setBlock(x, y, z, Blocks.fire);
 			stack.damageItem(1, player);
 			return true;
 		}

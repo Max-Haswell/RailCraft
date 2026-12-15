@@ -163,19 +163,19 @@ public class FluidItemHelper
 
 	public static boolean isRoomInContainer(ItemStack stack, Fluid fluid)
 	{
-		if (stack == null)
+		if (stack == null || fluid == null)
 			return false;
 		if (stack.getItem() instanceof IFluidContainerItem)
 		{
 			IFluidContainerItem fluidCon = (IFluidContainerItem) stack.getItem();
 			return fluidCon.fill(stack, new FluidStack(fluid, 1), false) > 0;
 		}
-		return FluidContainerRegistry.isEmptyContainer(stack);
+		return FluidContainerRegistry.fillFluidContainer(new FluidStack(fluid, Integer.MAX_VALUE), stack) != null;
 	}
 
 	public static int getRoomInContainer(ItemStack stack, Fluid fluid)
 	{
-		if (stack == null)
+		if (stack == null || fluid == null)
 			return 0;
 		if (stack.getItem() instanceof IFluidContainerItem)
 		{
