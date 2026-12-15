@@ -87,18 +87,23 @@ public abstract class FakePlayerContainer {
 		if (this.profile != null) {
 			nbt.setString("eventhelper_fakeName", this.profile.getName());
 			nbt.setString("eventhelper_fakeUUID", this.profile.getId().toString());
+		} else {
+			nbt.removeTag("eventhelper_fakeName");
+			nbt.removeTag("eventhelper_fakeUUID");
 		}
 	}
 
 	public final void readFromNBT(NBTTagCompound nbt) {
 		String name = nbt.getString("eventhelper_fakeName");
 		String uuid = nbt.getString("eventhelper_fakeUUID");
-		if (!name.isEmpty() && !uuid.isEmpty()) {
-			try {
-				this.setProfile(new GameProfile(UUID.fromString(uuid), name));
-			} catch (IllegalArgumentException ignored) {
-				this.setProfile((GameProfile) null);
-			}
+		if (name.isEmpty() || uuid.isEmpty()) {
+			this.setProfile((GameProfile) null);
+			return;
+		}
+		try {
+			this.setProfile(new GameProfile(UUID.fromString(uuid), name));
+		} catch (IllegalArgumentException ignored) {
+			this.setProfile((GameProfile) null);
 		}
 	}
 }
