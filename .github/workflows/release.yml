@@ -43,18 +43,21 @@ jobs:
               echo "::error::USERDEV_ARCHIVE=$archive ENTRIES=$entries"
             done
             python3 - <<'PY'
-          import os, zipfile, zlib
+          import hashlib, os, zipfile, zlib
           root = os.path.expanduser('~/.gradle/caches/minecraft/net/minecraft')
           for rel in ['minecraft/1.7.10/minecraft-1.7.10.jar', 'minecraft_server/1.7.10/minecraft_server-1.7.10.jar', 'minecraft_merged/1.7.10/minecraft_merged-1.7.10.jar']:
               path = os.path.join(root, rel)
               matches = []
+              sha1 = 'missing'
               if os.path.isfile(path):
+                  with open(path, 'rb') as stream:
+                      sha1 = hashlib.sha1(stream.read()).hexdigest()
                   with zipfile.ZipFile(path) as jar:
                       for name in jar.namelist():
                           if name.endswith('/CrashReport.class') or name == 'b.class':
                               data = jar.read(name)
                               matches.append('%s:%08x' % (name, zlib.adler32(data) & 0xffffffff))
-              print('::error::MC_JAR %s exists=%s matches=%s' % (path, os.path.isfile(path), ','.join(matches)))
+              print('::error::MC_JAR %s exists=%s sha1=%s matches=%s' % (path, os.path.isfile(path), sha1, ','.join(matches)))
           PY
             exit "$result"
           fi
