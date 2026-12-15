@@ -17,7 +17,7 @@ import cpw.mods.fml.relauncher.SideOnly;
 import mods.railcraft.client.particles.EntityDropParticleFX;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
-import net.minecraft.entity.player.EntityPlayer;
+import net.minecraftforge.common.util.FakePlayer;
 import net.minecraft.client.particle.EntityFX;
 import net.minecraft.client.renderer.texture.IIconRegister;
 import net.minecraft.util.IIcon;
@@ -99,7 +99,7 @@ public class BlockRailcraftFluid extends BlockFluidClassic
 		super.onNeighborBlockChange(world, x, y, z, block);
 		if (this.flammable && world.provider.dimensionId == -1)
 		{
-			EntityPlayer fakePlayer = ModUtils.NEXUS_FACTORY.getFake(world);
+			FakePlayer fakePlayer = ModUtils.NEXUS_FACTORY.getFake(world);
 			if (EventUtils.cantBreak(fakePlayer, x, y, z))
 				return;
 
