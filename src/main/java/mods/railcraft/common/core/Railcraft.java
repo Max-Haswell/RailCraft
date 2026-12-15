@@ -56,7 +56,7 @@ import java.io.File;
 public final class Railcraft
 {
 	public static final String MOD_ID = "Railcraft";
-	public static final String VERSION = "9.12.2.7";
+	public static final String VERSION = "9.12.2.8";
 	public static final String MC_VERSION = "[1.7.10,1.8)";
 	public static final RootCommand rootCommand = new RootCommand();
 	@Instance("Railcraft")

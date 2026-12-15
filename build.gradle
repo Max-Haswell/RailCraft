@@ -11,13 +11,12 @@ buildscript {
 		}
 	}
 	dependencies {
-		classpath 'net.minecraftforge.gradle:ForgeGradle:2.1-SNAPSHOT'
+		classpath 'net.minecraftforge.gradle:ForgeGradle:1.2-SNAPSHOT'
 	}
 }
 
 repositories {
-	// ForgeGradle 2.1 still adds the legacy HTTP Forge URL internally.
-	// Put the HTTPS Maven endpoint first so its userdev artifacts are resolved reliably.
+	// Prefer HTTPS; ForgeGradle 1.2 also registers its historical HTTP Maven endpoint.
 	maven {
 		name = "forgeHttps"
 		url = "https://maven.minecraftforge.net"
@@ -28,13 +27,13 @@ repositories {
 	}
 }
 
-apply plugin: 'net.minecraftforge.gradle.forge'
+apply plugin: 'forge'
 
 [compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
 
-// ForgeGradle 2.1 is the newest ForgeGradle line supporting Minecraft 1.7.10.
-// Gradle 2.14.1 is the final Gradle 2.x release and runs on Java 8.
-version = "1.7.10-9.12.2.7"
+// ForgeGradle 1.2 is the last toolchain compatible with this 1.7.10 / Forge
+// 10.13.4.1614 binary-patch set. The wrapper pins Gradle 2.14.1 for Java 8.
+version = "1.7.10-9.12.2.8"
 group = "mods.railcraft"
 archivesBaseName = "Railcraft"
 
@@ -43,38 +42,28 @@ compileJava {
 	sourceCompatibility = targetCompatibility = '1.8'
 }
 
-def minecraftForgeVersion = "1.7.10-10.13.4.1614-1.7.10"
-
 minecraft {
-	version = minecraftForgeVersion
-	mappings = "stable_12"
+	version = "1.7.10-10.13.4.1614-1.7.10"
 	runDir = "eclipse"
 }
 
-// ForgeGradle 2.1 expects classes.jar, while the current 1.7.10 userdev
-// package names the identical auxiliary class archive binaries.jar.
-task normalizeForgeUserdev {
-	dependsOn 'extractUserdev'
-	doLast {
-		File userdevDir = new File(gradle.gradleUserHomeDir, "caches/minecraft/net/minecraftforge/forge/${minecraftForgeVersion}/userdev")
-		File classesJar = new File(userdevDir, 'classes.jar')
-		File binariesJar = new File(userdevDir, 'binaries.jar')
-		if (!classesJar.isFile()) {
-			if (!binariesJar.isFile())
-				throw new GradleException("Forge userdev payload is missing both classes.jar and binaries.jar in ${userdevDir}")
-			project.copy {
-				from binariesJar
-				into userdevDir
-				rename { 'classes.jar' }
-			}
-		}
-	}
-}
-
-tasks.getByName('applyBinaryPatches').dependsOn normalizeForgeUserdev
+// Mojang retired ForgeGradle 1.2's old S3 download URLs. Resolve the immutable
+// client/server artifact URLs from Mojang's version manifest and feed them to
+// the legacy tasks, preserving ForgeGradle 1.2's matching merge/patch pipeline.
+def versionManifestUrl = "https://launchermeta.mojang.com/mc/game/version_manifest.json"
+def versionManifest = new groovy.json.JsonSlurper().parse(new URL(versionManifestUrl))
+def mcRelease = versionManifest.versions.find { it.id == "1.7.10" }
+if (mcRelease == null)
+	throw new GradleException("Minecraft 1.7.10 is missing from Mojang's version manifest")
+def mcJson = new groovy.json.JsonSlurper().parse(new URL(mcRelease.url))
+def mcClientUrl = mcJson.downloads.client.url
+def mcServerUrl = mcJson.downloads.server.url
+tasks.getByName('downloadClient').setUrl(new net.minecraftforge.gradle.delayed.DelayedString(project, mcClientUrl))
+tasks.getByName('downloadServer').setUrl(new net.minecraftforge.gradle.delayed.DelayedString(project, mcServerUrl))
+tasks.getByName('updateJson').setUrl(new net.minecraftforge.gradle.delayed.DelayedString(project, mcRelease.url))
 
 configurations {
-	// Only the server build compiles against the real EventHelper mod.
+	// Used to compile the server distribution; not packaged into either JAR.
 	eventHelper
 }
 
@@ -83,7 +72,7 @@ dependencies {
 	eventHelper name: 'EventHelper-1.7.10-1.10-dev'
 }
 
-// The normal output is the server distribution and is linked to EventHelper.
+// The normal output is the server distribution and links against EventHelper.
 compileJava.classpath += configurations.eventHelper
 
 jar {
@@ -92,9 +81,8 @@ jar {
 	from zipTree('lib/' + archivesBaseName + '-1.7.10-9.12.2.0.jar')
 }
 
-// Compile a second, client-only distribution against the compatibility layer
-// in src/client/java. That layer disables EventHelper integrations while
-// retaining vanilla fake-player actions.
+// The standalone client build uses no EventHelper classes at runtime. The
+// compatibility stubs intentionally disable EventHelper protection/config hooks.
 task compileClientJava(type: JavaCompile, dependsOn: compileJava) {
 	source = sourceSets.main.allJava + fileTree('src/client/java')
 	classpath = compileJava.classpath - configurations.eventHelper
@@ -111,9 +99,9 @@ task clientJar(type: Jar, dependsOn: compileClientJava) {
 	from zipTree('lib/' + archivesBaseName + '-1.7.10-9.12.2.0.jar')
 }
 
-// ForgeGradle remaps custom production JAR tasks as well as the default jar.
+// Register the additional output with ForgeGradle 1.2's remapper.
 reobf {
-	clientJar {}
+	reobf clientJar
 }
 
 build.dependsOn clientJar

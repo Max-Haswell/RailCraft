@@ -1,17 +1,18 @@
 # RailCraft-FakePlayers
 
-RailCraft 9.12.2.7 for Minecraft 1.7.10 / Forge 10.13.4.1614. This fork adds EventHelper-backed fake-player protection and server-side integrations.
+RailCraft 9.12.2.8 for Minecraft 1.7.10 / Forge 10.13.4.1614. This fork adds EventHelper-backed fake-player protection and server-side integrations.
 
 ## Build requirements
 
 - Java 8 (JDK)
 - Gradle wrapper 2.14.1
-- ForgeGradle 2.1 and the checked-in RailCraft/EventHelper development libraries in `lib/`
+- ForgeGradle 1.2, required for this 1.7.10 Forge binary-patch set
+- The checked-in RailCraft and EventHelper development libraries in `lib/`
 
-Run `./gradlew clean build` (or `bash gradlew clean build` on systems where the wrapper is not executable). The build produces two artifacts in `build/libs/`:
+Run `./gradlew clean build`. The build is intended to produce two artifacts in `build/libs/`:
 
-- `Railcraft-1.7.10-9.12.2.7-server.jar` — server distribution, requires the separate EventHelper mod.
-- `Railcraft-1.7.10-9.12.2.7-client.jar` — standalone client distribution; the client compatibility layer disables EventHelper protection/config hooks and preserves vanilla fake-player/explosion behavior. Do not install this client artifact on a dedicated server; use the server artifact there.
+- `Railcraft-1.7.10-9.12.2.8-server.jar` — server distribution; requires the separate EventHelper mod.
+- `Railcraft-1.7.10-9.12.2.8-client.jar` — standalone client distribution; EventHelper protection/config hooks are disabled. Do not install this client artifact on a dedicated server.
 
 The client artifact includes compatibility shim classes under EventHelper's package names. Do not combine it with the EventHelper mod in the same client instance.
 
