@@ -94,17 +94,17 @@ public class ModuleManager {
             } catch (ClassNotFoundException ex) {}
             return moduleClass;
         }
-    };
 
-    @SuppressWarnings("unchecked")
-    private static Class<? extends RailcraftModule> getOptionalModuleClass(String className, String modId) {
-        if (!Loader.isModLoaded(modId)) return null;
-        try {
-            return (Class<? extends RailcraftModule>) Class.forName(className);
-        } catch (ClassNotFoundException ex) {
-            return null;
+        @SuppressWarnings("unchecked")
+        private static Class<? extends RailcraftModule> getOptionalModuleClass(String className, String modId) {
+            if (!Loader.isModLoaded(modId)) return null;
+            try {
+                return (Class<? extends RailcraftModule>) Class.forName(className);
+            } catch (ClassNotFoundException ex) {
+                return null;
+            }
         }
-    }
+    };
 
     private static final Set<Module> loadedModules = EnumSet.noneOf(Module.class);
     private static final Set<Module> unloadedModules = EnumSet.allOf(Module.class);
