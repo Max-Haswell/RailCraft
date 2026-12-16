@@ -49,8 +49,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          server=build/libs/Railcraft-v9.18.2-GTNH-v14-server.jar
-          client=build/libs/Railcraft-v9.18.2-GTNH-v14-client.jar
+          server=build/libs/Railcraft-v9.18.2-GTNH-v15-server.jar
+          client=build/libs/Railcraft-v9.18.2-GTNH-v15-client.jar
           test -s "$server"
           test -s "$client"
           jar tf "$server" > server-entries.txt
@@ -63,21 +63,23 @@ jobs:
           ! grep -q '^com/gamerforea/eventhelper/EventHelper.class$' client-entries.txt
           grep -qx 'assets/railcraft/textures/blocks/anchor.admin.0.png' server-entries.txt
           grep -qx 'assets/railcraft/textures/blocks/anchor.admin.0.png' client-entries.txt
-          javap -classpath "$server" -constants mods.railcraft.common.core.Tags | grep -F '"9.18.2.12"'
-          javap -classpath "$client" -constants mods.railcraft.common.core.Tags | grep -F '"9.18.2.12"'
+          javap -classpath "$server" -constants mods.railcraft.common.core.Tags | grep -F '"9.18.2.13"'
+          javap -classpath "$client" -constants mods.railcraft.common.core.Tags | grep -F '"9.18.2.13"'
           javap -classpath build/classes/main -verbose mods.railcraft.common.items.ItemCrowbar | grep -F 'net/minecraft/item/Item.setCreativeTab'
           javap -classpath build/classes/client -verbose mods.railcraft.common.items.ItemCrowbar | grep -F 'net/minecraft/item/Item.setCreativeTab'
           javap -classpath build/classes/main -verbose mods.railcraft.common.fluids.ItemBucketRailcraft | grep -F 'net/minecraft/item/Item.setCreativeTab'
           javap -classpath build/classes/main -verbose mods.railcraft.common.blocks.ore.BlockWorldLogic | grep -F 'net/minecraft/block/Block.setCreativeTab'
+          ! javap -classpath build/classes/main -verbose mods.railcraft.common.plugins.forestry.ApothecariesBackpack | grep -F 'thaumcraft/api/crafting/IArcaneRecipe'
+          ! javap -classpath build/classes/client -verbose mods.railcraft.common.plugins.forestry.ApothecariesBackpack | grep -F 'thaumcraft/api/crafting/IArcaneRecipe'
 
       - name: Publish release assets
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          name: Railcraft - v9.18.2-GTNH-v14
+          name: Railcraft - v9.18.2-GTNH-v15
           generate_release_notes: false
           body_path: RELEASE_NOTES.md
           fail_on_unmatched_files: true
           files: |
-            build/libs/Railcraft-v9.18.2-GTNH-v14-server.jar
-            build/libs/Railcraft-v9.18.2-GTNH-v14-client.jar
+            build/libs/Railcraft-v9.18.2-GTNH-v15-server.jar
+            build/libs/Railcraft-v9.18.2-GTNH-v15-client.jar
