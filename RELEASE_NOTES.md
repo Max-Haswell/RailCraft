@@ -2,14 +2,14 @@
 
 | # | Описание изменения | Коммит |
 |---:|---|---|
-| 1 | Выдвижной излучатель рельсов не теряет счётчик при попытке убрать рельс из незагруженного чанка: повторяет снятие, когда чанк станет доступен. | [0fe8c51](https://github.com/Max-Haswell/RailCraft/commit/0fe8c51) |
+| 1 | Исправлена ошибка загрузки клиента при создании Crowbar и нормализованы вызовы настройки вкладки Creative через базовые классы Item и Block. | [f4de5ad](https://github.com/Max-Haswell/RailCraft/commit/f4de5ad) |
 
 ---
 
 ### Установка
 
 1. Установите Minecraft 1.7.10 и совместимый Forge (сборка использует Forge 10.13.4.1614).
-2. На клиент поместите `Railcraft-v9.18.2-GTNH-v11-client.jar` в папку `mods`.
-3. На сервер поместите `Railcraft-v9.18.2-GTNH-v11-server.jar` в папку `mods` вместо клиентского JAR.
+2. На клиент поместите `Railcraft-v9.18.2-GTNH-v12-client.jar` в папку `mods`.
+3. На сервер поместите `Railcraft-v9.18.2-GTNH-v12-server.jar` в папку `mods` вместо клиентского JAR.
 4. Установите на сервер [EventHelper](https://github.com/Max-Haswell/EventHelper/releases/tag/1.7.10-1.13.8). Клиентская сборка EventHelper не требует.
 5. Удалите предыдущие версии Railcraft на клиенте и сервере, если они установлены.
