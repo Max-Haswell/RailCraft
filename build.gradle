@@ -99,7 +99,6 @@ dependencies {
 	compile 'com.github.GTNewHorizons:BuildCraft:7.1.63:dev'
 	compile 'net.industrial-craft:industrialcraft-2:2.2.828-experimental:dev'
 	compile('com.github.GTNewHorizons:ForestryMC:4.11.32:dev') { transitive = false }
-	compile('thaumcraft:Thaumcraft:1.7.10-4.2.3.5:dev') { transitive = false }
 	eventHelper files(eventHelperDevJar)
 }
 

@@ -71,7 +71,7 @@ jobs:
           javap -classpath build/classes/main -verbose mods.railcraft.common.blocks.ore.BlockWorldLogic | grep -F 'net/minecraft/block/Block.setCreativeTab'
           ! javap -classpath build/classes/main -verbose mods.railcraft.common.plugins.forestry.ApothecariesBackpack | grep -F 'thaumcraft/api/crafting/IArcaneRecipe'
           ! javap -classpath build/classes/client -verbose mods.railcraft.common.plugins.forestry.ApothecariesBackpack | grep -F 'thaumcraft/api/crafting/IArcaneRecipe'
-          ! javap -classpath build/classes/main -verbose mods.railcraft.common.modules.ModuleThaumcraft | grep -F 'Thaumcraft not detected'
+          ! javap -classpath build/classes/main -verbose mods.railcraft.common.modules.ModuleManager | grep -F 'Thaumcraft not detected'
 
       - name: Publish release assets
         if: startsWith(github.ref, 'refs/tags/')

@@ -2,7 +2,7 @@
 
 | # | Описание изменения | Коммит |
 |---:|---|---|
-| 1 | Убраны сообщения об отсутствующих необязательных интеграциях CraftGuide и Thaumcraft: их отсутствие теперь штатно и не отмечается как проблема. | [37fa7b3](https://github.com/Max-Haswell/RailCraft/commit/37fa7b3) |
+| 1 | Убраны сообщения об отсутствующих необязательных интеграциях CraftGuide и Thaumcraft: их отсутствие теперь штатно и не отмечается как проблема. | [37fa7b3](https://github.com/Max-Haswell/RailCraft/commit/37fa7b3), [af4b7dd](https://github.com/Max-Haswell/RailCraft/commit/af4b7dd) |
 
 ---
 
