@@ -53,7 +53,7 @@ public class BlockWorldLogic extends Block
 		this.setResistance(6000000.0F);
 		this.setBlockUnbreakable();
 		this.setStepSound(Block.soundTypeStone);
-		this.setCreativeTab(CreativePlugin.RAILCRAFT_TAB);
+		((Block) this).setCreativeTab(CreativePlugin.RAILCRAFT_TAB);
 		this.disableStats();
 
 		this.setTickRandomly(true);

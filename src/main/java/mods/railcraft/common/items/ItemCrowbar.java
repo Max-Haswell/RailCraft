@@ -91,7 +91,7 @@ public class ItemCrowbar extends ItemTool implements IToolCrowbar, IBoxable, ITo
 	protected ItemCrowbar(ToolMaterial material)
 	{
 		super(3, material, new HashSet<Block>(Arrays.asList(Blocks.rail, Blocks.detector_rail, Blocks.golden_rail, Blocks.activator_rail)));
-		this.setCreativeTab(CreativePlugin.RAILCRAFT_TAB);
+		((Item) this).setCreativeTab(CreativePlugin.RAILCRAFT_TAB);
 		this.shiftRotations.add(BlockLever.class);
 		this.shiftRotations.add(BlockButton.class);
 		this.shiftRotations.add(BlockChest.class);

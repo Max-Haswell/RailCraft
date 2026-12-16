@@ -41,7 +41,7 @@ public class ItemBucketRailcraft extends Item
 		this.fluid = fluid;
 		this.setMaxStackSize(1);
 		this.setContainerItem(Items.bucket);
-		this.setCreativeTab(CreativePlugin.RAILCRAFT_TAB);
+		((Item) this).setCreativeTab(CreativePlugin.RAILCRAFT_TAB);
 	}
 
 	@Override
