@@ -20,6 +20,7 @@ import net.minecraftforge.common.config.Property;
 
 import org.apache.logging.log4j.Level;
 
+import cpw.mods.fml.common.Loader;
 import cpw.mods.fml.relauncher.Side;
 import cpw.mods.fml.relauncher.SideOnly;
 import mods.railcraft.common.core.Railcraft;
@@ -56,7 +57,7 @@ public class ModuleManager {
         TRANSPORT(ModuleTransport.class),
         IC2(ModuleIC2.class),
         FORESTRY(ModuleForestry.class),
-        THAUMCRAFT(ModuleThaumcraft.class),
+        THAUMCRAFT(getOptionalModuleClass("mods.railcraft.common.modules.ModuleThaumcraft", "Thaumcraft")),
         STEAM(ModuleSteam.class),
         ADVTANKS(ModuleAdvancedTanks.class),
         WORLD(ModuleWorld.class),
@@ -94,6 +95,16 @@ public class ModuleManager {
             return moduleClass;
         }
     };
+
+    @SuppressWarnings("unchecked")
+    private static Class<? extends RailcraftModule> getOptionalModuleClass(String className, String modId) {
+        if (!Loader.isModLoaded(modId)) return null;
+        try {
+            return (Class<? extends RailcraftModule>) Class.forName(className);
+        } catch (ClassNotFoundException ex) {
+            return null;
+        }
+    }
 
     private static final Set<Module> loadedModules = EnumSet.noneOf(Module.class);
     private static final Set<Module> unloadedModules = EnumSet.allOf(Module.class);
@@ -135,13 +146,13 @@ public class ModuleManager {
             RailcraftModule inst = m.instance;
             if (inst == null) {
                 it.remove();
-                Game.log(Level.INFO, "Module not found: {0}", m);
+                // Thaumcraft is optional; not having its integration class is an expected state.
+                if (m != Module.THAUMCRAFT) Game.log(Level.INFO, "Module not found: {0}", m);
                 continue;
             }
             if (!inst.canModuleLoad()) {
                 it.remove();
-                // Thaumcraft is an optional integration; absence is expected and should stay quiet.
-                if (m != Module.THAUMCRAFT) inst.printLoadError();
+                inst.printLoadError();
                 continue;
             }
         }
