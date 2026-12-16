@@ -231,7 +231,7 @@ public final class Railcraft {
     public void postInit(FMLPostInitializationEvent event) {
         ModuleManager.postInit();
         proxy.initClient();
-        CraftGuidePlugin.init();
+        if (Loader.isModLoaded("craftguide")) CraftGuidePlugin.init();
         RailcraftConfig.postInit();
     }
 
