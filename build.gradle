@@ -98,6 +98,7 @@ dependencies {
 	// The GTNH development jar deliberately does not embed these optional mod APIs.
 	compile 'com.github.GTNewHorizons:BuildCraft:7.1.63:dev'
 	compile 'net.industrial-craft:industrialcraft-2:2.2.828-experimental:dev'
+	compile('com.github.GTNewHorizons:ForestryMC:4.11.32:dev') { transitive = false }
 	eventHelper files(eventHelperDevJar)
 }
 
