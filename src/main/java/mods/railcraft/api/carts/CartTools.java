@@ -57,7 +57,7 @@ public abstract class CartTools
 	 */
 	public static void setCartOwner(EntityMinecart cart, EntityPlayer owner)
 	{
-		setCartOwner(cart, owner.getGameProfile());
+		setCartOwner(cart, owner == null ? null : owner.getGameProfile());
 	}
 
 	/**
@@ -73,11 +73,11 @@ public abstract class CartTools
 		if (!cart.worldObj.isRemote)
 		{
 			NBTTagCompound data = cart.getEntityData();
-			if (owner.getName() != null)
+			if (owner != null && owner.getName() != null)
 				data.setString("owner", owner.getName());
 			else
 				data.removeTag("owner");
-			if (owner.getId() != null)
+			if (owner != null && owner.getId() != null)
 				data.setString("ownerId", owner.getId().toString());
 			else
 				data.removeTag("ownerId");
