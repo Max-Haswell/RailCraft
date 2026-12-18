@@ -10,6 +10,7 @@ package mods.railcraft.common.carts;
 
 import com.gamerforea.eventhelper.fake.FakePlayerContainer;
 import com.gamerforea.railcraft.ModUtils;
+import mods.railcraft.api.carts.CartTools;
 import mods.railcraft.api.carts.IItemCart;
 import mods.railcraft.common.blocks.tracks.EnumTrackMeta;
 import mods.railcraft.common.plugins.forge.LocalizationPlugin;
@@ -55,6 +56,7 @@ public abstract class CartContainerBase extends EntityMinecartContainer implemen
 	{
 		super.readEntityFromNBT(nbt);
 		this.fake.readFromNBT(nbt);
+		CartTools.restoreLegacyFakePlayerProfile(this, this.fake);
 	}
 	// TODO gamerforEA code end
 

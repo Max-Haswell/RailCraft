@@ -10,6 +10,7 @@ package mods.railcraft.common.carts;
 
 import com.gamerforea.eventhelper.fake.FakePlayerContainer;
 import com.gamerforea.railcraft.ModUtils;
+import mods.railcraft.api.carts.CartTools;
 import mods.railcraft.api.carts.IItemCart;
 import net.minecraft.entity.item.EntityMinecart;
 import net.minecraft.entity.player.EntityPlayer;
@@ -47,6 +48,7 @@ public abstract class CartBase extends EntityMinecart implements IRailcraftCart,
 	{
 		super.readEntityFromNBT(nbt);
 		this.fake.readFromNBT(nbt);
+		CartTools.restoreLegacyFakePlayerProfile(this, this.fake);
 	}
 	// TODO gamerforEA code end
 

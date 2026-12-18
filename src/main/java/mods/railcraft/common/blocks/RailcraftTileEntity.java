@@ -232,6 +232,8 @@ public abstract class RailcraftTileEntity extends TileEntity implements INetwork
 
 		// TODO gamerforEA code start
 		this.fake.readFromNBT(data);
+		if (this.fake.getProfile() == null && this.owner.isComplete())
+			this.fake.setProfile(this.owner);
 		// TODO gamerforEA code end
 	}
 

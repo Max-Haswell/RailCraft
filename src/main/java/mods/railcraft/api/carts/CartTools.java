@@ -5,6 +5,7 @@
  */
 package mods.railcraft.api.carts;
 
+import com.gamerforea.eventhelper.fake.FakePlayerContainer;
 import com.mojang.authlib.GameProfile;
 import mods.railcraft.api.core.items.IMinecartItem;
 import mods.railcraft.common.carts.CartBase;
@@ -135,6 +136,33 @@ public abstract class CartTools
 	{
 		NBTTagCompound data = cart.getEntityData();
 		return data.hasKey("owner");
+	}
+
+	/**
+	 * Restores ownership from Railcraft's legacy NBT fields when loading a cart
+	 * saved before fake-player profiles were persisted separately.
+	 */
+	public static void restoreLegacyFakePlayerProfile(EntityMinecart cart, FakePlayerContainer fake)
+	{
+		if (fake.getProfile() != null)
+			return;
+
+		NBTTagCompound data = cart.getEntityData();
+		if (!data.hasKey("owner") || !data.hasKey("ownerId"))
+			return;
+
+		String name = data.getString("owner");
+		if (name.isEmpty())
+			return;
+
+		try
+		{
+			fake.setProfile(new GameProfile(UUID.fromString(data.getString("ownerId")), name));
+		}
+		catch (IllegalArgumentException ignored)
+		{
+			// Ignore malformed legacy owner UUIDs; do not prevent the cart from loading.
+		}
 	}
 
 	/**

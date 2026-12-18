@@ -42,6 +42,10 @@ public abstract class FakePlayerContainer {
 		return this.getPlayer();
 	}
 
+	public final GameProfile getProfile() {
+		return this.profile;
+	}
+
 	public final void setProfile(GameProfile profile) {
 		this.profile = profile == null || !profile.isComplete() ? null : profile;
 		this.fake = null;

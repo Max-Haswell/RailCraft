@@ -12,6 +12,7 @@ import com.gamerforea.eventhelper.fake.FakePlayerContainer;
 import com.gamerforea.eventhelper.util.EventUtils;
 import com.gamerforea.railcraft.ModUtils;
 import cpw.mods.fml.relauncher.ReflectionHelper;
+import mods.railcraft.api.carts.CartTools;
 import mods.railcraft.common.core.RailcraftConfig;
 import mods.railcraft.common.plugins.forge.FuelPlugin;
 import mods.railcraft.common.util.inventory.InvTools;
@@ -46,6 +47,7 @@ public class EntityCartFurnace extends EntityMinecartFurnace
 	{
 		super.readEntityFromNBT(nbt);
 		this.fake.readFromNBT(nbt);
+		CartTools.restoreLegacyFakePlayerProfile(this, this.fake);
 	}
 	// TODO gamerforEA code end
 
