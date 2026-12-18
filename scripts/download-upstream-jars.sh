@@ -27,6 +27,6 @@ download_verified \
 	'Railcraft-9.18.2.jar' \
 	'791d13ff37125544327445735dd63002bedc037fda5e18ed3268c017e82bb66f'
 download_verified \
-	'https://github.com/Max-Haswell/EventHelper/releases/download/1.7.10-1.13.8/EventHelper-v1.13.8-dev.jar' \
+	'https://github.com/Max-Haswell/EventHelper/releases/download/v1.13.8/EventHelper-v1.13.8-dev.jar' \
 	'EventHelper-v1.13.8-dev.jar' \
 	'd001f0891577a937b6ef565774d7ff5180c792010fcd0d1af37d4bd63a6a841f'
