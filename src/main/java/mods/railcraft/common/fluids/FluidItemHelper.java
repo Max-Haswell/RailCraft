@@ -88,7 +88,7 @@ public class FluidItemHelper
 		}
 		if (FluidContainerRegistry.isFilledContainer(container))
 		{
-			ItemStack emptyCon = container.getItem().getContainerItem(container);
+			ItemStack emptyCon = FluidContainerRegistry.drainFluidContainer(container);
 			return new DrainReturn(emptyCon, FluidContainerRegistry.getFluidForFilledItem(container), true);
 		}
 		return new DrainReturn(container, null, false);
