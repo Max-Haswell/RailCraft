@@ -219,6 +219,7 @@ public final class Railcraft {
         FMLInterModComms.sendMessage("OpenBlocks", "donateUrl", "http://www.railcraft.info/donate/");
         // Keep the EventHelper-backed fake-player/protection integrations initialized.
         ModUtils.init();
+        FMLCommonHandler.instance().bus().register(UpdateChecker.INSTANCE);
     }
 
     @Mod.EventHandler
@@ -241,7 +242,13 @@ public final class Railcraft {
     }
 
     @Mod.EventHandler
+    public void onServerStarted(FMLServerStartedEvent event) {
+        UpdateChecker.checkOnServerStart();
+    }
+
+    @Mod.EventHandler
     public void onServerStopped(FMLServerStoppedEvent event) {
+        UpdateChecker.resetForNextServer();
         proxy.onServerStopped(event);
     }
 
