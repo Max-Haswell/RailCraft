@@ -11,7 +11,6 @@ package mods.railcraft.common.blocks;
 import com.gamerforea.eventhelper.fake.FakePlayerContainer;
 import com.gamerforea.railcraft.ModUtils;
 import com.mojang.authlib.GameProfile;
-import cpw.mods.fml.common.network.internal.FMLProxyPacket;
 import mods.railcraft.api.core.INetworkedObject;
 import mods.railcraft.api.core.IOwnable;
 import mods.railcraft.common.blocks.machine.TileMultiBlock;
@@ -28,6 +27,8 @@ import net.minecraft.entity.EntityLivingBase;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.network.Packet;
+import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 import java.io.DataInputStream;
@@ -95,11 +96,22 @@ public abstract class RailcraftTileEntity extends TileEntity implements INetwork
 	}
 
 	@Override
-	public FMLProxyPacket getDescriptionPacket()
+	public Packet getDescriptionPacket()
 	{
-		//        System.out.println("Sending Tile Packet");
 		RailcraftPacket packet = new PacketTileEntity(this);
 		return packet.getPacket();
+	}
+
+	protected final Packet getNbtDescriptionPacket()
+	{
+		NBTTagCompound data = new NBTTagCompound();
+		this.writeToNBT(data);
+		return new S35PacketUpdateTileEntity(this.xCoord, this.yCoord, this.zCoord, 0, data);
+	}
+
+	protected final void readNbtDescriptionPacket(S35PacketUpdateTileEntity packet)
+	{
+		this.readFromNBT(packet.func_148857_g());
 	}
 
 	@Override

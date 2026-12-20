@@ -33,6 +33,9 @@ import net.minecraft.inventory.IInventory;
 import net.minecraft.inventory.ISidedInventory;
 import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.network.NetworkManager;
+import net.minecraft.network.Packet;
+import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.FluidContainerRegistry;
 import net.minecraftforge.fluids.FluidStack;
@@ -87,6 +90,18 @@ public class TileEngineSteamHobby extends TileEngineSteam
 	public IEnumMachine getMachineType()
 	{
 		return EnumMachineBeta.ENGINE_STEAM_HOBBY;
+	}
+
+	@Override
+	public Packet getDescriptionPacket()
+	{
+		return this.getNbtDescriptionPacket();
+	}
+
+	@Override
+	public void onDataPacket(NetworkManager networkManager, S35PacketUpdateTileEntity packet)
+	{
+		this.readNbtDescriptionPacket(packet);
 	}
 
 	@Override
