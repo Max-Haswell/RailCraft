@@ -12,9 +12,6 @@ public final class EventConfig
 	@ConfigBoolean(category = CATEGORY_OTHER, comment = "Включить взрывы вагонеток при столковении с мобами")
 	public static boolean cartExplosions = true;
 
-	@ConfigBoolean(category = CATEGORY_OTHER, comment = "Проверять новые версии RailCraft при запуске сервера")
-	public static boolean checkForUpdates = true;
-
 	@ConfigInt(category = CATEGORY_OTHER, comment = "Максимальный радиус прогрузки Мирового якоря", min = 0, max = 16)
 	public static int worldAnchorRadius = 1;
 

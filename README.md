@@ -6,10 +6,10 @@ RailCraft **v9.18.2-GTNH-v25** for Minecraft 1.7.10 / Forge 10.13.4.1614, based 
 
 The build produces two JARs in `build/libs/`:
 
-- `Railcraft-v9.18.2-GTNH-v25-server.jar` — server build. It links against and requires the separate **EventHelper 1.13.8** mod; EventHelper is not bundled.
-- `Railcraft-v9.18.2-GTNH-v25-client.jar` — standalone client build. EventHelper protection/config hooks are no-ops, and the JAR includes compatibility shims. Do not install this client artifact on a dedicated server or combine it with EventHelper in a client instance.
+- `Railcraft-v9.18.2-GTNH-v28-server.jar` — server build. It links against and requires the separate **EventHelper 1.13.8** mod; EventHelper is not bundled.
+- `Railcraft-v9.18.2-GTNH-v28-client.jar` — standalone client build. EventHelper protection/config hooks are no-ops, and the JAR includes compatibility shims. Do not install this client artifact on a dedicated server or combine it with EventHelper in a client instance.
 
-Both artifacts target Minecraft 1.7.10 and Java 8 bytecode. On the server, RailCraft asynchronously checks the latest GitHub release once after server startup (or on the first player login as a fallback). Disable it with `checkForUpdates=false` in the RailCraft configuration if desired.
+Both artifacts target Minecraft 1.7.10 and Java 8 bytecode.
 
 ## Build
 
