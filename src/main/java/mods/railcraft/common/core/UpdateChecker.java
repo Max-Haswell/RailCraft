@@ -2,11 +2,12 @@ package mods.railcraft.common.core;
 
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import cpw.mods.fml.common.FMLCommonHandler;
 import cpw.mods.fml.common.eventhandler.SubscribeEvent;
 import cpw.mods.fml.common.gameevent.PlayerEvent;
+import cpw.mods.fml.relauncher.Side;
 import com.gamerforea.railcraft.EventConfig;
 import mods.railcraft.common.util.misc.Game;
-import net.minecraft.entity.player.EntityPlayer;
 import org.apache.logging.log4j.Level;
 
 import java.io.IOException;
@@ -38,8 +39,7 @@ public final class UpdateChecker
 	@SubscribeEvent
 	public void onPlayerLoggedIn(PlayerEvent.PlayerLoggedInEvent event)
 	{
-		EntityPlayer player = event.player;
-		if (player != null && player.worldObj != null && !player.worldObj.isRemote)
+		if (FMLCommonHandler.instance().getEffectiveSide() == Side.SERVER)
 			checkAsync();
 	}
 
