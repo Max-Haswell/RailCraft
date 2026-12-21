@@ -84,9 +84,11 @@ jobs:
             mods.railcraft.common.carts.CartBase \
             mods.railcraft.common.carts.CartContainerBase \
             mods.railcraft.common.carts.EntityCartFurnace; do
-            ! javap -classpath build/classes/main -c "$class" | grep -F 'ModNexusFactory.wrapFake'
-            ! javap -classpath build/classes/client -c "$class" | grep -F 'ModNexusFactory.wrapFake'
+            ! javap -classpath build/classes/main -verbose "$class" | grep -E 'FakePlayerContainer(Entity|TileEntity)'
+            ! javap -classpath build/classes/client -verbose "$class" | grep -E 'FakePlayerContainer(Entity|TileEntity)'
           done
+          javap -classpath build/classes/client -c -p 'mods.railcraft.common.util.fake.RailcraftFakePlayerContainers$TileEntityContainer' | grep -F 'FakePlayerContainer."<init>"'
+          javap -classpath build/classes/client -c -p 'mods.railcraft.common.util.fake.RailcraftFakePlayerContainers$EntityContainer' | grep -F 'FakePlayerContainer."<init>"'
           javap -classpath build/classes/client com.gamerforea.eventhelper.nexus.ModNexusFactory | grep -F 'getProfile()'
           javap -classpath build/classes/main -verbose mods.railcraft.common.items.ItemCrowbar | grep -F 'net/minecraft/item/Item.setCreativeTab'
           javap -classpath build/classes/client -verbose mods.railcraft.common.items.ItemCrowbar | grep -F 'net/minecraft/item/Item.setCreativeTab'
