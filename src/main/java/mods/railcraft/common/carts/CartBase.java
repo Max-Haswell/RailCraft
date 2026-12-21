@@ -8,7 +8,7 @@
  */
 package mods.railcraft.common.carts;
 
-import com.gamerforea.eventhelper.fake.FakePlayerContainer;
+import mods.railcraft.common.util.fake.RailcraftFakePlayerContainer;
 import com.gamerforea.railcraft.ModUtils;
 import mods.railcraft.common.util.fake.RailcraftFakePlayerContainers;
 import mods.railcraft.api.carts.CartTools;
@@ -35,7 +35,7 @@ import java.util.List;
 public abstract class CartBase extends EntityMinecart implements IRailcraftCart, IItemCart
 {
 	// TODO gamerforEA code start
-	public final FakePlayerContainer fake = RailcraftFakePlayerContainers.forEntity(ModUtils.NEXUS_FACTORY.getProfile(), this);
+	public final RailcraftFakePlayerContainer fake = RailcraftFakePlayerContainers.forEntity(this);
 
 	@Override
 	protected void writeEntityToNBT(NBTTagCompound nbt)

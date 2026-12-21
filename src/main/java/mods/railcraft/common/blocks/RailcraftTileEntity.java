@@ -8,7 +8,7 @@
  */
 package mods.railcraft.common.blocks;
 
-import com.gamerforea.eventhelper.fake.FakePlayerContainer;
+import mods.railcraft.common.util.fake.RailcraftFakePlayerContainer;
 import com.gamerforea.railcraft.ModUtils;
 import com.mojang.authlib.GameProfile;
 import mods.railcraft.common.util.fake.RailcraftFakePlayerContainers;
@@ -51,7 +51,7 @@ public abstract class RailcraftTileEntity extends TileEntity implements INetwork
 	private UUID uuid;
 
 	// TODO gamerforEA code start
-	public final FakePlayerContainer fake = RailcraftFakePlayerContainers.forTile(ModUtils.NEXUS_FACTORY.getProfile(), this);
+	public final RailcraftFakePlayerContainer fake = RailcraftFakePlayerContainers.forTile(this);
 	// TODO gamerforEA code end
 
 	public static boolean isUseableByPlayerHelper(TileEntity tile, EntityPlayer player)

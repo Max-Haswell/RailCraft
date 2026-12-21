@@ -5,7 +5,7 @@
  */
 package mods.railcraft.api.carts;
 
-import com.gamerforea.eventhelper.fake.FakePlayerContainer;
+import mods.railcraft.common.util.fake.RailcraftFakePlayerContainer;
 import com.mojang.authlib.GameProfile;
 import mods.railcraft.api.core.items.IMinecartItem;
 import mods.railcraft.common.carts.CartBase;
@@ -142,7 +142,7 @@ public abstract class CartTools
 	 * Restores ownership from Railcraft's legacy NBT fields when loading a cart
 	 * saved before fake-player profiles were persisted separately.
 	 */
-	public static void restoreLegacyFakePlayerProfile(EntityMinecart cart, FakePlayerContainer fake)
+	public static void restoreLegacyFakePlayerProfile(EntityMinecart cart, RailcraftFakePlayerContainer fake)
 	{
 		if (fake.getProfile() != null)
 			return;

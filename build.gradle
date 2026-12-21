@@ -42,7 +42,7 @@ apply plugin: 'forge'
 
 // ForgeGradle 1.2 is the last toolchain compatible with this 1.7.10 / Forge
 // 10.13.4.1614 binary-patch set. The wrapper pins Gradle 2.14.1 for Java 8.
-version = "1.7.10-9.18.2.30"
+version = "1.7.10-9.18.2.31"
 group = "mods.railcraft"
 archivesBaseName = "Railcraft"
 
@@ -108,16 +108,19 @@ compileJava.dependsOn verifyUpstreamLibraries
 compileJava.classpath += configurations.eventHelper
 
 jar {
-	archiveName = 'Railcraft-v9.18.2-GTNH-v32-server.jar'
+	archiveName = 'Railcraft-v9.18.2-GTNH-v33-server.jar'
 	classifier = 'server'
 	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 	from zipTree(railcraftRuntimeJar)
 }
 
-// The standalone client build uses no EventHelper classes at runtime. The
-// compatibility stubs intentionally disable EventHelper protection/config hooks.
+// The standalone client build uses a RailCraft-owned fake-player adapter and
+// does not link against EventHelper's incompatible concrete wrapper classes.
+def clientMainSources = sourceSets.main.allJava.matching {
+	exclude '**/RailcraftFakePlayerContainers.java'
+}
 task compileClientJava(type: JavaCompile, dependsOn: compileJava) {
-	source = sourceSets.main.allJava + fileTree('src/client/java')
+	source = clientMainSources + fileTree('src/client/java')
 	classpath = compileJava.classpath - configurations.eventHelper
 	destinationDir = file("$buildDir/classes/client")
 	sourceCompatibility = targetCompatibility = '1.8'
@@ -125,7 +128,7 @@ task compileClientJava(type: JavaCompile, dependsOn: compileJava) {
 }
 
 task clientJar(type: Jar, dependsOn: compileClientJava) {
-	archiveName = 'Railcraft-v9.18.2-GTNH-v32-client.jar'
+	archiveName = 'Railcraft-v9.18.2-GTNH-v33-client.jar'
 	classifier = 'client'
 	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 	from compileClientJava.destinationDir

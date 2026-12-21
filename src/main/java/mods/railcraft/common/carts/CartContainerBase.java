@@ -8,7 +8,7 @@
  */
 package mods.railcraft.common.carts;
 
-import com.gamerforea.eventhelper.fake.FakePlayerContainer;
+import mods.railcraft.common.util.fake.RailcraftFakePlayerContainer;
 import com.gamerforea.railcraft.ModUtils;
 import mods.railcraft.common.util.fake.RailcraftFakePlayerContainers;
 import mods.railcraft.api.carts.CartTools;
@@ -43,7 +43,7 @@ public abstract class CartContainerBase extends EntityMinecartContainer implemen
 	protected ForgeDirection verticalTravelDirection = ForgeDirection.UNKNOWN;
 
 	// TODO gamerforEA code start
-	public final FakePlayerContainer fake = RailcraftFakePlayerContainers.forEntity(ModUtils.NEXUS_FACTORY.getProfile(), this);
+	public final RailcraftFakePlayerContainer fake = RailcraftFakePlayerContainers.forEntity(this);
 
 	@Override
 	protected void writeEntityToNBT(NBTTagCompound nbt)

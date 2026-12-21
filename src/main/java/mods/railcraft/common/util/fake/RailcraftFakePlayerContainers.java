@@ -1,68 +1,85 @@
 package mods.railcraft.common.util.fake;
 
 import com.gamerforea.eventhelper.fake.FakePlayerContainer;
+import com.gamerforea.railcraft.ModUtils;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.entity.Entity;
-import net.minecraft.entity.player.EntityPlayer;
+import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraft.world.World;
 
-/**
- * RailCraft-owned adapters for EventHelper's stable base wrapper API.
- *
- * <p>Do not instantiate EventHelper's concrete wrapper subclasses here: some
- * client distributions load a different EventHelper ABI before RailCraft's
- * standalone compatibility shims.</p>
- */
+/** Server-side EventHelper adapter. A client-specific implementation is built for the client JAR. */
 public final class RailcraftFakePlayerContainers
 {
 	private RailcraftFakePlayerContainers()
 	{
 	}
 
-	public static FakePlayerContainer forTile(GameProfile profile, TileEntity tile)
+	public static RailcraftFakePlayerContainer forTile(TileEntity tile)
 	{
-		return new TileEntityContainer(profile, tile);
+		return new EventHelperContainer(ModUtils.NEXUS_FACTORY.wrapFake(tile));
 	}
 
-	public static FakePlayerContainer forEntity(GameProfile profile, Entity entity)
+	public static RailcraftFakePlayerContainer forEntity(Entity entity)
 	{
-		return new EntityContainer(profile, entity);
+		return new EventHelperContainer(ModUtils.NEXUS_FACTORY.wrapFake(entity));
 	}
 
-	private static final class TileEntityContainer extends FakePlayerContainer
+	private static final class EventHelperContainer implements RailcraftFakePlayerContainer
 	{
-		private final TileEntity tile;
+		private final FakePlayerContainer delegate;
 
-		private TileEntityContainer(GameProfile profile, TileEntity tile)
+		private EventHelperContainer(FakePlayerContainer delegate)
 		{
-			super(profile);
-			this.tile = tile;
+			this.delegate = delegate;
 		}
 
 		@Override
-		public World getWorld()
+		public GameProfile getProfile()
 		{
-			return this.tile.getWorldObj();
-		}
-	}
-
-	private static final class EntityContainer extends FakePlayerContainer
-	{
-		private final Entity entity;
-
-		private EntityContainer(GameProfile profile, Entity entity)
-		{
-			super(profile);
-			this.entity = entity;
-			if (entity instanceof EntityPlayer)
-				this.setProfile((EntityPlayer) entity);
+			return this.delegate.getProfile();
 		}
 
 		@Override
-		public World getWorld()
+		public void setProfile(GameProfile profile)
 		{
-			return this.entity.worldObj;
+			this.delegate.setProfile(profile);
+		}
+
+		@Override
+		public void writeToNBT(NBTTagCompound nbt)
+		{
+			this.delegate.writeToNBT(nbt);
+		}
+
+		@Override
+		public void readFromNBT(NBTTagCompound nbt)
+		{
+			this.delegate.readFromNBT(nbt);
+		}
+
+		@Override
+		public boolean cantBreak(int x, int y, int z)
+		{
+			return this.delegate.cantBreak(x, y, z);
+		}
+
+		@Override
+		public boolean cantBreak(double x, double y, double z)
+		{
+			return this.delegate.cantBreak(x, y, z);
+		}
+
+		@Override
+		public void createExplosion(Entity source, double x, double y, double z, float strength, boolean smoking)
+		{
+			this.delegate.createExplosion(source, x, y, z, strength, smoking);
+		}
+
+		@Override
+		public void newExplosion(Entity source, double x, double y, double z, float strength, boolean flaming, boolean smoking)
+		{
+			this.delegate.newExplosion(source, x, y, z, strength, flaming, smoking);
 		}
 	}
 }
