@@ -79,6 +79,11 @@ jobs:
           done
           javap -classpath "$server" -constants mods.railcraft.common.core.Tags | grep -F '"9.18.2.27"'
           javap -classpath "$client" -constants mods.railcraft.common.core.Tags | grep -F '"9.18.2.27"'
+          ! javap -classpath build/classes/main -c mods.railcraft.common.blocks.RailcraftTileEntity | grep -F 'ModNexusFactory.wrapFake'
+          javap -classpath build/classes/main -c mods.railcraft.common.blocks.RailcraftTileEntity | grep -F 'FakePlayerContainerTileEntity."<init>"'
+          ! javap -classpath build/classes/client -c mods.railcraft.common.blocks.RailcraftTileEntity | grep -F 'ModNexusFactory.wrapFake'
+          javap -classpath build/classes/client -c mods.railcraft.common.blocks.RailcraftTileEntity | grep -F 'FakePlayerContainerTileEntity."<init>"'
+          javap -classpath build/classes/client com.gamerforea.eventhelper.nexus.ModNexusFactory | grep -F 'getProfile()'
           javap -classpath build/classes/main -verbose mods.railcraft.common.items.ItemCrowbar | grep -F 'net/minecraft/item/Item.setCreativeTab'
           javap -classpath build/classes/client -verbose mods.railcraft.common.items.ItemCrowbar | grep -F 'net/minecraft/item/Item.setCreativeTab'
           javap -classpath build/classes/main -verbose mods.railcraft.common.fluids.ItemBucketRailcraft | grep -F 'net/minecraft/item/Item.setCreativeTab'

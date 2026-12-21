@@ -20,6 +20,10 @@ public final class ModNexusFactory {
 		this.profile = profile;
 	}
 
+	public GameProfile getProfile() {
+		return this.profile;
+	}
+
 	public FakePlayer getFake(World world) {
 		return world instanceof WorldServer ? FakePlayerFactory.get((WorldServer) world, this.profile) : null;
 	}
