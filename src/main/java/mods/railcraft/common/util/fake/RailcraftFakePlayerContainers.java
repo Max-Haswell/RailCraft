@@ -6,7 +6,6 @@ import com.mojang.authlib.GameProfile;
 import net.minecraft.entity.Entity;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.tileentity.TileEntity;
-import net.minecraft.world.World;
 
 /** Server-side EventHelper adapter. A client-specific implementation is built for the client JAR. */
 public final class RailcraftFakePlayerContainers
