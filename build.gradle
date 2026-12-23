@@ -42,7 +42,7 @@ apply plugin: 'forge'
 
 // ForgeGradle 1.2 is the last toolchain compatible with this 1.7.10 / Forge
 // 10.13.4.1614 binary-patch set. The wrapper pins Gradle 2.14.1 for Java 8.
-version = "1.7.10-9.18.2.31"
+version = "1.7.10-9.18.3.32"
 group = "mods.railcraft"
 archivesBaseName = "Railcraft"
 
@@ -79,8 +79,8 @@ configurations {
 }
 
 def upstreamLibsDir = file("$rootDir/.upstream-libs")
-def railcraftDevJar = file("$upstreamLibsDir/Railcraft-9.18.2-dev.jar")
-def railcraftRuntimeJar = file("$upstreamLibsDir/Railcraft-9.18.2.jar")
+def railcraftDevJar = file("$upstreamLibsDir/Railcraft-9.18.3-dev.jar")
+def railcraftRuntimeJar = file("$upstreamLibsDir/Railcraft-9.18.3.jar")
 def eventHelperDevJar = file("$upstreamLibsDir/EventHelper-v1.13.8-dev.jar")
 
 task verifyUpstreamLibraries {
@@ -108,7 +108,7 @@ compileJava.dependsOn verifyUpstreamLibraries
 compileJava.classpath += configurations.eventHelper
 
 jar {
-	archiveName = 'Railcraft-v9.18.2-GTNH-v33-server.jar'
+	archiveName = 'Railcraft-v9.18.3-GTNH-v34-server.jar'
 	classifier = 'server'
 	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 	from zipTree(railcraftRuntimeJar)
@@ -128,7 +128,7 @@ task compileClientJava(type: JavaCompile, dependsOn: compileJava) {
 }
 
 task clientJar(type: Jar, dependsOn: compileClientJava) {
-	archiveName = 'Railcraft-v9.18.2-GTNH-v33-client.jar'
+	archiveName = 'Railcraft-v9.18.3-GTNH-v34-client.jar'
 	classifier = 'client'
 	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 	from compileClientJava.destinationDir

@@ -1,13 +1,13 @@
 # RailCraft-FakePlayers
 
-RailCraft **v9.18.2-GTNH-v33** for Minecraft 1.7.10 / Forge 10.13.4.1614, based on **GTNewHorizons Railcraft 9.18.2**. The fork retains its EventHelper-backed fake-player ownership, protection checks, and server integrations. It also carries forward the existing configuration and compatibility fixes.
+RailCraft **v9.18.3-GTNH-v34** for Minecraft 1.7.10 / Forge 10.13.4.1614, based on **GTNewHorizons Railcraft 9.18.3**. The fork retains its EventHelper-backed fake-player ownership, protection checks, and server integrations. It also carries forward the existing configuration and compatibility fixes.
 
 ## Distributions
 
 The build produces two JARs in `build/libs/`:
 
-- `Railcraft-v9.18.2-GTNH-v33-server.jar` — server build. It links against and requires the separate **EventHelper 1.13.8** mod; EventHelper is not bundled.
-- `Railcraft-v9.18.2-GTNH-v33-client.jar` — standalone client build. EventHelper protection/config hooks are no-ops, and the JAR includes compatibility shims. Do not install this client artifact on a dedicated server or combine it with EventHelper in a client instance.
+- `Railcraft-v9.18.3-GTNH-v34-server.jar` — server build. It links against and requires the separate **EventHelper 1.13.8** mod; EventHelper is not bundled.
+- `Railcraft-v9.18.3-GTNH-v34-client.jar` — standalone client build. EventHelper protection/config hooks are no-ops, and the JAR includes compatibility shims. Do not install this client artifact on a dedicated server or combine it with EventHelper in a client instance.
 
 Both artifacts target Minecraft 1.7.10 and Java 8 bytecode.
 
@@ -22,7 +22,7 @@ Fetch the pinned upstream build libraries, then build:
 ./gradlew clean build
 ```
 
-The fetch script downloads the GTNH Railcraft 9.18.2 dev/runtime JARs and EventHelper 1.13.8 dev JAR into the ignored `.upstream-libs/` directory and verifies their SHA-256 checksums. The release workflow runs this script automatically before building.
+The fetch script downloads the GTNH Railcraft 9.18.3 dev/runtime JARs and EventHelper 1.13.8 dev JAR into the ignored `.upstream-libs/` directory and verifies their SHA-256 checksums. The release workflow runs this script automatically before building.
 
 ## Releases
 

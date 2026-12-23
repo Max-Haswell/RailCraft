@@ -19,13 +19,13 @@ download_verified() {
 }
 
 download_verified \
-	'https://github.com/GTNewHorizons/Railcraft/releases/download/9.18.2/Railcraft-9.18.2-dev.jar' \
-	'Railcraft-9.18.2-dev.jar' \
-	'a45bb95982727342c9fbef34cc1e9f2d0d32180c33e3dda8173c523467bbbbe9'
+	'https://github.com/GTNewHorizons/Railcraft/releases/download/9.18.3/Railcraft-9.18.3-dev.jar' \
+	'Railcraft-9.18.3-dev.jar' \
+	'68515ca4034c530d66fedec403267091d8e7314e44b9b8caf24d15fdc902fa6b'
 download_verified \
-	'https://github.com/GTNewHorizons/Railcraft/releases/download/9.18.2/Railcraft-9.18.2.jar' \
-	'Railcraft-9.18.2.jar' \
-	'791d13ff37125544327445735dd63002bedc037fda5e18ed3268c017e82bb66f'
+	'https://github.com/GTNewHorizons/Railcraft/releases/download/9.18.3/Railcraft-9.18.3.jar' \
+	'Railcraft-9.18.3.jar' \
+	'72af4707f8d36830b559005a3c931c93425ce8cde4f1077069e61defb67a5d9f'
 download_verified \
 	'https://github.com/Max-Haswell/EventHelper/releases/download/v1.13.8/EventHelper-v1.13.8-dev.jar' \
 	'EventHelper-v1.13.8-dev.jar' \
