@@ -16,7 +16,6 @@ import mods.railcraft.api.carts.CartTools;
 import mods.railcraft.api.carts.IItemCart;
 import mods.railcraft.common.blocks.tracks.EnumTrackMeta;
 import mods.railcraft.common.plugins.forge.LocalizationPlugin;
-import mods.railcraft.common.util.misc.Game;
 import net.minecraft.entity.item.EntityMinecart;
 import net.minecraft.entity.item.EntityMinecartContainer;
 import net.minecraft.entity.player.EntityPlayer;
@@ -114,17 +113,6 @@ public abstract class CartContainerBase extends EntityMinecartContainer implemen
 	public String getInventoryName()
 	{
 		return LocalizationPlugin.translate(this.getCartType().getTag());
-	}
-
-	@Override
-	public void setDead()
-	{
-		if (Game.isNotHost(this.worldObj))
-			for (int slot = 0; slot < this.getSizeInventory(); slot++)
-			{
-				this.setInventorySlotContents(slot, null);
-			}
-		super.setDead();
 	}
 
 	@Override

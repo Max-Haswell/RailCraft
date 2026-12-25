@@ -42,7 +42,7 @@ apply plugin: 'forge'
 
 // ForgeGradle 1.2 is the last toolchain compatible with this 1.7.10 / Forge
 // 10.13.4.1614 binary-patch set. The wrapper pins Gradle 2.14.1 for Java 8.
-version = "1.7.10-9.18.3.33"
+version = "1.7.10-9.18.3.34"
 group = "mods.railcraft"
 archivesBaseName = "Railcraft"
 
@@ -108,7 +108,7 @@ compileJava.dependsOn verifyUpstreamLibraries
 compileJava.classpath += configurations.eventHelper
 
 jar {
-	archiveName = 'Railcraft-v9.18.3-GTNH-v35-server.jar'
+	archiveName = 'Railcraft-v9.18.3-GTNH-v36-server.jar'
 	classifier = 'server'
 	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 	from zipTree(railcraftRuntimeJar)
@@ -128,7 +128,7 @@ task compileClientJava(type: JavaCompile, dependsOn: compileJava) {
 }
 
 task clientJar(type: Jar, dependsOn: compileClientJava) {
-	archiveName = 'Railcraft-v9.18.3-GTNH-v35-client.jar'
+	archiveName = 'Railcraft-v9.18.3-GTNH-v36-client.jar'
 	classifier = 'client'
 	duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 	from compileClientJava.destinationDir
