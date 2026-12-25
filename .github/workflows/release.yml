@@ -19,7 +19,7 @@ jobs:
       - name: Set up Java 8
         uses: actions/setup-java@v5
         with:
-          distribution: temurin
+          distribution: zulu
           java-version: '8'
 
       - name: Download pinned upstream libraries
