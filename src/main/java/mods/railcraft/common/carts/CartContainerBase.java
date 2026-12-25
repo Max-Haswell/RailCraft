@@ -11,6 +11,7 @@ package mods.railcraft.common.carts;
 import mods.railcraft.common.util.fake.RailcraftFakePlayerContainer;
 import com.gamerforea.railcraft.ModUtils;
 import mods.railcraft.common.util.fake.RailcraftFakePlayerContainers;
+import mods.railcraft.common.util.EntityRenderDistanceCompat;
 import mods.railcraft.api.carts.CartTools;
 import mods.railcraft.api.carts.IItemCart;
 import mods.railcraft.common.blocks.tracks.EnumTrackMeta;
@@ -64,13 +65,13 @@ public abstract class CartContainerBase extends EntityMinecartContainer implemen
 	public CartContainerBase(World world)
 	{
 		super(world);
-		this.renderDistanceWeight = CartConstants.RENDER_DIST_MULTIPLIER;
+		EntityRenderDistanceCompat.set(this, CartConstants.RENDER_DIST_MULTIPLIER);
 	}
 
 	public CartContainerBase(World world, double x, double y, double z)
 	{
 		super(world, x, y, z);
-		this.renderDistanceWeight = CartConstants.RENDER_DIST_MULTIPLIER;
+		EntityRenderDistanceCompat.set(this, CartConstants.RENDER_DIST_MULTIPLIER);
 	}
 
 	public abstract ICartType getCartType();
