@@ -1,11 +1,6 @@
-### Внесённые изменения
+### Изменения в v35
 
-| # | Описание изменения | Коммит |
-|---:|---|---|
-| 1 | Обновлена база и dev/runtime-зависимости до GTNH Railcraft 9.18.3; сохранены адаптеры EventHelper и другие изменения этого форка. | [cdf7c0d](https://github.com/Max-Haswell/RailCraft/commit/cdf7c0d) |
-| 2 | Улучшена проверка Golden Ticket. | [07816bf](https://github.com/GTNewHorizons/Railcraft/commit/07816bf) |
-| 3 | Улучшено изготовление фильтра грузовой вагонетки. | [db10ba3](https://github.com/GTNewHorizons/Railcraft/commit/db10ba3) |
-| 4 | Исправлен краш при создании вагонеток в клиентских сборках, где отсутствует поле `Entity.renderDistanceWeight`: RailCraft теперь обращается к этому полю безопасно и только при его наличии. | RailCraft fork |
+- Исправлен краш при создании вагонеток в клиентских сборках, где отсутствует поле `Entity.renderDistanceWeight`: RailCraft теперь устанавливает множитель только при наличии этого поля. [Коммит](https://github.com/Max-Haswell/RailCraft/commit/cd9b7e8)
 
 ---
 
