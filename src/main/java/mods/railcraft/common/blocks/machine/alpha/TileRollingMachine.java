@@ -130,8 +130,8 @@ public class TileRollingMachine extends TileMachineBase implements IEnergyHandle
 
     @Override
     public boolean openGui(EntityPlayer player) {
-        if (player.getDistanceSq(xCoord + 0.5, yCoord + 0.5, zCoord + 0.5) > 64D) return false;
-        GuiHandler.openGui(EnumGui.ROLLING_MACHINE, player, worldObj, xCoord, yCoord, zCoord);
+        if (RailcraftTileEntity.distanceSqToPlayer(player, xCoord + 0.5, yCoord + 0.5, zCoord + 0.5) > 64D) return false;
+        GuiHandler.openGui(EnumGui.ROLLING_MACHINE, player, getWorldObj(), xCoord, yCoord, zCoord);
         return true;
     }
 
@@ -143,7 +143,7 @@ public class TileRollingMachine extends TileMachineBase implements IEnergyHandle
     @Override
     public void onBlockRemoval() {
         super.onBlockRemoval();
-        InvTools.dropInventory(inv, worldObj, xCoord, yCoord, zCoord);
+        InvTools.dropInventory(inv, getWorldObj(), xCoord, yCoord, zCoord);
     }
 
     public void setProgress(int progress) {
@@ -171,7 +171,7 @@ public class TileRollingMachine extends TileMachineBase implements IEnergyHandle
     public void updateEntity() {
         super.updateEntity();
 
-        if (Game.isNotHost(worldObj)) return;
+        if (Game.isNotHost(getWorldObj())) return;
 
         balanceSlots();
 
@@ -180,14 +180,14 @@ public class TileRollingMachine extends TileMachineBase implements IEnergyHandle
         if (paused) return;
 
         if (clock % 8 == 0) {
-            currentReceipe = RollingMachineCraftingManager.getInstance().findMatchingRecipe(craftMatrix, worldObj);
+            currentReceipe = RollingMachineCraftingManager.getInstance().findMatchingRecipe(craftMatrix, getWorldObj());
             if (currentReceipe != null) findMoreStuff();
         }
 
         if (currentReceipe != null && canMakeMore()) if (progress >= PROCESS_TIME) {
             isWorking = false;
             if (InvTools.isRoomForStack(currentReceipe, invResult)) {
-                currentReceipe = RollingMachineCraftingManager.getInstance().findMatchingRecipe(craftMatrix, worldObj);
+                currentReceipe = RollingMachineCraftingManager.getInstance().findMatchingRecipe(craftMatrix, getWorldObj());
                 if (currentReceipe != null) {
                     for (int i = 0; i < craftMatrix.getSizeInventory(); i++) {
                         craftMatrix.decrStackSize(i, 1);
@@ -271,7 +271,7 @@ public class TileRollingMachine extends TileMachineBase implements IEnergyHandle
     }
 
     public boolean canMakeMore() {
-        if (RollingMachineCraftingManager.getInstance().findMatchingRecipe(craftMatrix, worldObj) == null) return false;
+        if (RollingMachineCraftingManager.getInstance().findMatchingRecipe(craftMatrix, getWorldObj()) == null) return false;
         if (useLast) return true;
         for (int i = 0; i < craftMatrix.getSizeInventory(); i++) {
             ItemStack slot = craftMatrix.getStackInSlot(i);

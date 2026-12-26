@@ -54,6 +54,14 @@ public abstract class RailcraftTileEntity extends TileEntity implements INetwork
 	public final RailcraftFakePlayerContainer fake = RailcraftFakePlayerContainers.forTile(this);
 	// TODO gamerforEA code end
 
+	public static double distanceSqToPlayer(EntityPlayer player, double x, double y, double z)
+	{
+		double dx = player.posX - x;
+		double dy = player.posY - y;
+		double dz = player.posZ - z;
+		return dx * dx + dy * dy + dz * dz;
+	}
+
 	public static boolean isUseableByPlayerHelper(TileEntity tile, EntityPlayer player)
 	{
 		if (tile.isInvalid())
@@ -61,7 +69,7 @@ public abstract class RailcraftTileEntity extends TileEntity implements INetwork
 		if (tile.getWorldObj().getTileEntity(tile.xCoord, tile.yCoord, tile.zCoord) != tile)
 			return false;
 
-		boolean validDistance = player.getDistanceSq(tile.xCoord, tile.yCoord, tile.zCoord) <= 64;
+		boolean validDistance = distanceSqToPlayer(player, tile.xCoord, tile.yCoord, tile.zCoord) <= 64;
 
 		// TODO gamerforEA code start
 		if (validDistance && tile instanceof TileMultiBlock && !((TileMultiBlock) tile).isStructureValid())
